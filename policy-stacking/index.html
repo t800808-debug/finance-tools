@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>倍數保障疊保單試算</title>
+<style>
+:root{--ink:#12161c;--paper:#f6f3ec;--line:#d8d0c2;--brass:#c6a568;--brass-d:#85652f;--clay:#a8432e;--muted:#6b6357;--panel:#eae4d7}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--paper);color:var(--ink);font:15px/1.5 "Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums}
+.w{max-width:1080px;margin:0 auto;padding:26px 22px 50px}h1{font-size:27px;margin:0 0 14px;line-height:1.35}h1 span{color:var(--brass-d)}
+.c{background:var(--ink);border-radius:12px;padding:16px 20px 18px;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.c label{color:#c3bbac;font-size:13px;display:flex;flex-direction:column;justify-content:flex-end}.c div{display:flex;align-items:center;margin-top:5px;background:#0b0e13;border:1px solid #39424f;border-radius:7px}.c div:focus-within{border-color:var(--brass);box-shadow:0 0 0 2px #c6a56855}
+.c input{width:100%;min-width:0;border:0;background:none;outline:0;color:#f6f3ec;font-family:inherit;font-size:21px;font-weight:700;text-align:right;padding:8px 8px}.c i{font-style:normal;color:#9a917f;font-size:13px;padding-right:11px;white-space:nowrap}
+h2{font-size:19px;margin:26px 0 10px;display:flex;align-items:center;gap:10px;line-height:1.4}h2 b{background:var(--ink);color:#fff;font-size:12px;border-radius:5px;padding:3px 8px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.r{display:grid;grid-template-columns:110px 1fr 70px 1fr;align-items:center}.r .y{font-weight:700;font-size:16px}.r .y small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.bx{border-radius:8px;padding:13px 18px;text-align:center;color:#fff;background:#1c2530}.bx.b{background:#5a6170}.bx.g{background:linear-gradient(135deg,#c6a568,#a8843f);color:#20170a}.bx span{display:block;font-size:14px;opacity:.9}.bx strong{font-size:27px;line-height:1.3}
+.ar{height:26px;margin:0 8px;background:linear-gradient(135deg,#c6a568,#a8843f);clip-path:polygon(0 28%,62% 28%,62% 0,100% 50%,62% 100%,62% 72%,0 72%)}
+.dn{display:grid;grid-template-columns:110px 1fr 70px 1fr}.dn p{grid-column:2;margin:0;text-align:center;color:var(--brass-d);font-weight:700;font-size:14px;padding:7px 0}
+.sum{margin-top:18px;border-top:1px solid var(--line);padding-top:14px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:4px 14px;font-size:18px}.sum strong{font-size:32px;color:var(--brass-d)}.sum em{font-style:normal;color:var(--clay)}
+table{width:100%;border-collapse:collapse}th,td{padding:10px 14px;text-align:center;border-bottom:1px solid var(--line)}th{background:var(--ink);color:#fff;font-size:14px}th:first-child,td:first-child{text-align:left}td:first-child{color:var(--muted)}th:last-child{background:var(--brass-d)}td:last-child{background:#fdf7ea}tr.t td{font-weight:800;font-size:17px;color:var(--ink)}td.n{color:var(--clay)}
+.ft{margin-top:18px;font-size:13px;color:var(--muted);line-height:1.7}.ft b{color:var(--ink)}
+.p{display:flex;gap:10px;margin-top:12px}.p button{font-family:inherit;font-size:14px;font-weight:600;border:1px solid var(--brass-d);background:none;color:var(--brass-d);border-radius:7px;padding:8px 15px;cursor:pointer}.p button:hover{background:var(--brass-d);color:#fff}
+@media screen and (max-width:760px){.w{padding:18px 14px 40px}h1{font-size:22px}.c{grid-template-columns:1fr 1fr;padding:14px}.c label:first-child{grid-column:1/-1}.card{padding:14px 12px}.r,.dn{grid-template-columns:1fr 34px 1fr}.r .y{grid-column:1/-1;margin-bottom:6px}.r .y small{display:inline;margin-left:8px}.dn p{grid-column:1/-1}.bx{padding:10px 4px}.bx strong{font-size:21px}.bx span{font-size:12.5px}.ar{margin:0 5px;height:20px}.sum{font-size:16px}th,td{padding:9px 6px;font-size:14px}}
+@media print{@page{size:A4;margin:12mm}body{background:#fff;font-size:13px}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.w{padding:0}.p{display:none}.card{break-inside:avoid}.bx strong{font-size:22px}}
+</style></head><body><div class="w">
+<h1>倍數保障疊保單・<span>三年存滿，借出來再買</span></h1>
+<div class="c">
+<label>每年保費（繳 3 年）<div><input id="P" type="number" inputmode="decimal" min="0" step="50" value="700"><i>萬</i></div></label>
+<label>保障倍數（每張相同）<div><input id="K" type="number" inputmode="decimal" min="0" step="0.1" value="4"><i>倍</i></div></label>
+<label>可借總保費<div><input id="Q" type="number" inputmode="decimal" min="0" max="100" step="5" value="60"><i>%</i></div></label>
+<label>借款利率<div><input id="R" type="number" inputmode="decimal" min="0" step="0.1" value="2"><i>%</i></div></label>
+<label>再買幾張（最多 3）<div><input id="N" type="number" inputmode="numeric" min="0" max="3" step="1" value="1"><i>張</i></div></label></div>
+<h2><b>01</b>怎麼買</h2><div class="card" id="flow"></div>
+<h2><b>02</b>只買一張，跟借出來再買比</h2><div class="card"><table id="tb"></table></div>
+<div class="p"><button id="pr">列印 / 匯出 PDF</button><button id="rs">還原預設</button></div>
+<p class="ft"><b>假設與提醒</b>　每張都繳 3 年，存滿後才借款買下一張。借款還息不還本，保險金給付時先扣借款。本試算僅供說明，不是保證。實際可借金額看保單價值，利率可能調整，借款超過保單價值時保單可能停效。借錢投保可能被國稅局按實質課稅，把保險金併入遺產，個案請洽會計師。</p>
+</div><script>
+const $=i=>document.getElementById(i),D={P:700,K:4,Q:60,R:2,N:1},f=(v,d)=>{if(d===undefined)d=Math.abs(v)<1000&&Math.abs(v-Math.round(v))>.04?1:0;return(v<0?"−":"")+Math.abs(v).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d})},w=v=>Math.abs(v)>=10000?f(v/10000,2)+" 億":f(v)+" 萬",CN=["一","二","三","四"];
+function calc(s){const pr=[s.P*3];for(let j=1;j<=s.N;j++)pr.push(pr[j-1]*s.Q/100);const cov=pr.map(v=>v*s.K),all=cov.reduce((a,b)=>a+b,0),debt=pr.slice(1).reduce((a,b)=>a+b,0);return{pr,cov,all,debt,int:debt*s.R/100,net:all-debt}}
+function draw(){const s={};for(const i in D){let v=parseFloat($(i).value);s[i]=isFinite(v)&&v>0?v:0}s.N=Math.min(3,Math.floor(s.N));s.Q=Math.min(100,s.Q);const m=calc(s);
+$("flow").innerHTML=m.pr.map((v,j)=>(j?`<div class="dn"><p>↓ 存滿三年，借出總保費的 ${f(s.Q)}%</p></div>`:"")+`<div class="r"><div class="y">第${CN[j]}張<small>第 ${j*3+1} 到 ${j*3+3} 年</small></div><div class="bx ${j?"b":""}"><span>${j?"借款當保費":"自備保費 "+f(s.P)+" 萬 × 3 年"}</span><strong>${w(v)}</strong></div><div class="ar"></div><div class="bx g"><span>保額（${f(s.K)} 倍）</span><strong>${w(m.cov[j])}</strong></div></div>`).join("")+`<div class="sum"><span>總保額 ${w(m.all)}</span><em>− 借款 ${w(m.debt)}</em><span>＝ 家人淨拿</span><strong>${w(m.net)}</strong></div>`;
+const a=m.cov[0],o=m.pr[0],x=v=>o?f(v/o,1)+" 倍":"—";
+$("tb").innerHTML=`<thead><tr><th>比較項目</th><th>只買一張</th><th>${s.N?"再買 "+s.N+" 張":"不再買"}</th></tr></thead><tbody><tr><td>自備保費</td><td>${w(o)}</td><td>${w(o)}</td></tr><tr><td>總保額</td><td>${w(a)}</td><td>${w(m.all)}</td></tr><tr><td>借款</td><td>0</td><td class="n">${w(m.debt)}</td></tr><tr><td>每年利息（${f(s.R)}%）</td><td>0</td><td class="n">${w(m.int)}</td></tr><tr class="t"><td>家人淨拿</td><td>${w(a)}</td><td>${w(m.net)}</td></tr><tr class="t"><td>淨拿 ÷ 自備保費</td><td>${x(a)}</td><td>${x(m.net)}</td></tr></tbody>`}
+for(const i in D)$(i).addEventListener("input",draw);$("rs").onclick=()=>{for(const i in D)$(i).value=D[i];draw()};$("pr").onclick=()=>print();draw();
+</script></body></html>
