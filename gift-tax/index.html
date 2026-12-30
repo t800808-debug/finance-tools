@@ -66,7 +66,8 @@ th{color:var(--gold);font-weight:700}
 .f{border-bottom:1px solid #111;padding:0 4px;min-width:6em;display:inline-block;text-align:center;font-weight:700}
 .f.empty{color:transparent;min-width:8em}
 .sig{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px;margin-top:28px;font-size:15px;line-height:2.1}
-.sig div{border-top:1px solid #999;padding-top:8px;padding-bottom:28px}
+.sig div{border-top:1px solid #999;padding-top:8px}
+.stamp{display:flex;align-items:flex-end;gap:8px;margin-top:6px}.stamp i{font-style:normal;white-space:nowrap}.stamp b{flex:1;height:70px;border:1px dashed #888;border-radius:2px}
 .paper .date{text-align:center;letter-spacing:.3em;margin-top:30px}
 .to{margin-top:16px}
 .bar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
@@ -109,7 +110,7 @@ th{color:var(--gold);font-weight:700}
  <p class="lead">客戶需要親自做的只有兩件事：<b>簽名蓋章</b>和<b>授權轉帳</b>。其餘都由受任人處理。</p>
  <ol class="tl">
   <li><b>確認父母今年有沒有其他贈與<span class="tag">先做</span></b><span>同一年度的所有贈與要合併計算免稅額。如果父母今年已經贈與過其他人或其他財產，要一起申報。</span></li>
-  <li><b>到府簽署文件</b><span>攜帶列印好的委任書和贈與契約書（父母各一份，正本各兩份），請父母和兒子分別簽名蓋章，同時影印父母和兒子三人的身分證正反面。</span></li>
+  <li><b>到府簽署文件</b><span>攜帶列印好的委任書和贈與契約書（父母各一份，正本各兩份），內容都已印好，請父母和兒子在簽名或蓋章框內簽名或蓋章，同時影印父母和兒子三人的身分證正反面。</span></li>
   <li><b>完成轉帳<span class="tag">贈與日</span></b><span>從父親和母親<b>各自名下帳戶</b>分別匯到兒子本人的帳戶。轉帳那天就是贈與日，要和契約上的日期一致。如果父母無法臨櫃，請先確認網銀約定轉帳的額度，或洽詢銀行有沒有到府服務。</span></li>
   <li><b>取得資金證明</b><span>準備父母帳戶的轉出紀錄（存摺內頁或交易明細）以及兒子帳戶的入帳紀錄。</span></li>
   <li><b>30日內送件申報</b><span>從贈與日的次日起算30日內送件，父母各送一份申報書。可以送到戶籍所在地國稅局；如果符合「贈與稅跨局臨櫃申辦作業要點」，也能就近到任何一個國稅局分局、稽徵所或服務處送件。</span></li>
@@ -120,7 +121,7 @@ th{color:var(--gold);font-weight:700}
 
 <section id="data">
  <h2>基本資料（只填一次）</h2>
- <p class="lead">在這裡輸入的資料會自動帶入下方所有文件，只存在這個畫面裡，不會儲存或上傳。關閉頁面後就會清空，所以請在列印後再關閉。</p>
+ <p class="lead">在這裡輸入的資料會自動帶入下方所有文件。資料只存在這台裝置的瀏覽器裡，不會上傳。</p>
  <div class="grid">
   <fieldset><legend>贈與人｜父</legend>
    <label>姓名<input data-k="fN"></label><label>身分證字號<input data-k="fI"></label>
@@ -188,7 +189,7 @@ th{color:var(--gold);font-weight:700}
 
 <section id="docs" class="docs">
  <h2 class="noprint">列印文件</h2>
- <p class="lead noprint">文件已帶入上方資料，沒填的欄位會留空白底線，可以手寫補上。勾選要印的文件後按「列印」，每份文件各印在一張 A4 上。</p>
+ <p class="lead noprint">上方填好的資料會全部印在文件上，只有「簽名或蓋章」框留白。按下方按鈕，或直接用瀏覽器的列印功能，都會印出已填好的文件，每份各一張 A4。資料會保存在這台裝置的瀏覽器裡，重新打開頁面時還在；辦完後請按「清除已填資料」。</p>
  <div class="card noprint">
   <div class="pp">
    <label><input type="checkbox" id="pFw" checked>父｜委任書</label>
@@ -196,11 +197,10 @@ th{color:var(--gold);font-weight:700}
    <label><input type="checkbox" id="pMw" checked>母｜委任書</label>
    <label><input type="checkbox" id="pMc" checked>母｜贈與契約書</label>
    <label><input type="checkbox" id="pL">代辦文件清單＋申報書填寫對照</label>
-   <label><input type="checkbox" id="pB">空白版（不帶入資料，給客戶手寫）</label>
    <label>契約書正本份數 <input type="number" id="pN" min="1" max="4" value="2" inputmode="numeric"></label>
   </div>
-  <div class="bar"><button id="doPrint">列印勾選的文件</button><button class="ghost" id="doBlank">一鍵列印空白全套</button></div>
-  <p class="note" id="pMsg">預設會印出：父母的委任書各1份，加上契約書正本各2份，共6頁。</p>
+  <div class="bar"><button id="doPrint">列印勾選的文件</button><button class="ghost" id="doClear">清除已填資料</button></div>
+  <p class="note" id="pMsg"></p>
  </div>
  <div id="papers"></div>
 </section>
@@ -227,8 +227,10 @@ const RD=()=>{const r=blank?null:roc(d.gd);return r?`中華民國 ${r.y} 年 ${r
 
 function people(p){return{n:d[p+'N'],k:p,amt:num(d[p+'M']),prior:num(d[p+'P']),rel:p==='f'?'父':'母'}}
 
+const SK='giftKit115';
 function render(){
  document.querySelectorAll('[data-k]').forEach(i=>d[i.dataset.k]=i.value.trim());
+ try{localStorage.setItem(SK,JSON.stringify(d))}catch(e){}
  const P=[people('f'),people('m')];
  // tax
  let tot=0;const cards=P.map(p=>{const r=tax(p.amt+p.prior);tot+=r.t;return `<div><small>${p.rel}　贈與總額 ${wan(p.amt+p.prior)}・淨額 ${wan(r.net)}</small><strong>${wan(r.t)}</strong></div>`});
@@ -260,6 +262,8 @@ function render(){
  $('#papers').innerHTML=P.map(p=>wdoc(p)+cdoc(p)).join('');
  window.__P=P;
  warn();
+ missing();
+ buildPrint();
 }
 function amtOf(p){const k=p.k,amt=p.amt;const A=amt&&!blank?`新臺幣<span class="f">${upper(amt)}元整</span>（NT$<span class="f">${fmt(amt)}</span>）`:'新臺幣<span class="f empty">＿＿＿＿＿</span>元整';
  return {k,A}}
@@ -270,8 +274,8 @@ function wdoc(p){const {k,A}=amtOf(p);return ` <div class="paper">
   <p>受任人代為辦理上述事項所提供之資料，均經委任人確認屬實；如有不實，委任人願負法律責任。</p>
   <p class="to">此致　${F('ofc')}</p>
   <div class="sig">
-   <div>委任人：${F(k+'N')}（簽名或蓋章）<br>身分證字號：${F(k+'I')}<br>地址：${F(k+'A')}<br>電話：${F(k+'T')}</div>
-   <div>受任人：${F('aN')}（簽名或蓋章）<br>身分證字號：${F('aI')}<br>地址：${F('aA')}<br>電話：${F('aT')}</div>
+   <div>委任人：${F(k+'N')}<br>身分證字號：${F(k+'I')}<br>地址：${F(k+'A')}<br>電話：${F(k+'T')}<div class="stamp"><i>簽名或蓋章</i><b></b></div></div>
+   <div>受任人：${F('aN')}<br>身分證字號：${F('aI')}<br>地址：${F('aA')}<br>電話：${F('aT')}<div class="stamp"><i>簽名或蓋章</i><b></b></div></div>
   </div>
   <p class="date">${RD()}</p>
  </div>
@@ -289,8 +293,8 @@ function cdoc(p,i=1,n=1){const {k,A}=amtOf(p);return ` <div class="paper">
    <li>本契約正本一式二份，甲乙雙方各執一份為憑，影本供申報使用。</li>
   </ol>
   <div class="sig">
-   <div>甲方（贈與人）：${F(k+'N')}（簽名或蓋章）<br>身分證字號：${F(k+'I')}<br>地址：${F(k+'A')}</div>
-   <div>乙方（受贈人）：${F('sN')}（簽名或蓋章）<br>身分證字號：${F('sI')}<br>地址：${F('sA')}</div>
+   <div>甲方（贈與人）：${F(k+'N')}<br>身分證字號：${F(k+'I')}<br>地址：${F(k+'A')}<div class="stamp"><i>簽名或蓋章</i><b></b></div></div>
+   <div>乙方（受贈人）：${F('sN')}<br>身分證字號：${F('sI')}<br>地址：${F('sA')}<div class="stamp"><i>簽名或蓋章</i><b></b></div></div>
   </div>
   <p class="date">${RD()}</p>
   ${n>1?`<p class="copy">正本 第 ${i} 份／共 ${n} 份</p>`:''}
@@ -306,25 +310,28 @@ function listDoc(){
  const cl=$('#cl').closest('table').cloneNode(true);cl.querySelectorAll('input').forEach(i=>i.replaceWith('☐'));
  const ff=$('#ff').closest('table').cloneNode(true);
  return `<div class="paper list"><h3 style="letter-spacing:.2em">代辦文件清單</h3>${cl.outerHTML}<h3 style="letter-spacing:.2em;margin-top:24px">申報書填寫對照</h3>${ff.outerHTML}<p style="margin-top:12px">送件機關：${esc(d.ofc||'')}　申報期限：${esc(deadline(d.gd))}</p></div>`}
-function doPrint(forceBlank){
+const NEED=[['fN','父姓名'],['fI','父身分證字號'],['fA','父地址'],['fB','父轉出銀行'],['fC','父轉出帳號'],['mN','母姓名'],['mI','母身分證字號'],['mA','母地址'],['mB','母轉出銀行'],['mC','母轉出帳號'],['sN','子姓名'],['sI','子身分證字號'],['sA','子地址'],['sB','子入帳銀行'],['sC','子入帳帳號'],['aN','受任人姓名'],['aI','受任人身分證字號'],['aA','受任人地址'],['aT','受任人電話']];
+function missing(){const m=NEED.filter(([k])=>!d[k]).map(x=>x[1]);$('#pMsg').textContent=m.length?`還沒填（印出來這些欄位會是空白）：${m.join('、')}`:'資料都已填齊，印出來只有簽名或蓋章框是留白。';$('#pMsg').style.color=m.length?'#b23a3a':''}
+function buildPrint(){
  const P=window.__P,n=Math.min(4,Math.max(1,Number($('#pN').value)||1));
- blank=forceBlank||$('#pB').checked;
- const sel=forceBlank?{Fw:1,Fc:1,Mw:1,Mc:1}:{Fw:$('#pFw').checked,Fc:$('#pFc').checked,Mw:$('#pMw').checked,Mc:$('#pMc').checked};
+ blank=false;
+ const sel={Fw:$('#pFw').checked,Fc:$('#pFc').checked,Mw:$('#pMw').checked,Mc:$('#pMc').checked};
  let h='';
  [['F',P[0]],['M',P[1]]].forEach(([x,p])=>{if(sel[x+'w'])h+=wdoc(p);if(sel[x+'c'])for(let i=1;i<=n;i++)h+=cdoc(p,i,n)});
  blank=false;
- if(!forceBlank&&$('#pL').checked)h+=listDoc();
- if(!h){$('#pMsg').textContent='請至少勾選一份文件。';return}
+ if($('#pL').checked)h+=listDoc();
+ if(!h){$('#printArea').innerHTML='';$('#pMsg').textContent='請至少勾選一份文件。';return false}
  $('#printArea').innerHTML=h;
- const pages=(h.match(/class="paper/g)||[]).length;
- $('#pMsg').textContent=`共 ${pages} 頁，已送到列印。如果沒有跳出列印視窗，請在 Safari 或 Chrome 打開這個頁面再試一次（在 App 內預覽的頁面可能不支援列印）。`;
- try{window.print()}catch(e){}
+ return true
 }
+function doPrint(){render();if(!buildPrint())return;try{window.print()}catch(e){}}
+addEventListener('beforeprint',render);
+try{const sv=JSON.parse(localStorage.getItem(SK)||'{}');document.querySelectorAll('[data-k]').forEach(i=>{if(sv[i.dataset.k]!=null&&sv[i.dataset.k]!=='')i.value=sv[i.dataset.k]})}catch(e){}
 const gdI=document.querySelector('[data-k="gd"]');if(!gdI.value)gdI.value=todayISO();
-$('#doPrint').addEventListener('click',()=>doPrint(false));
-$('#doBlank').addEventListener('click',()=>doPrint(true));
-['pFw','pFc','pMw','pMc','pN','pL'].forEach(id=>$('#'+id).addEventListener('input',()=>{const n=Number($('#pN').value)||1;let c=0;if($('#pFw').checked)c++;if($('#pMw').checked)c++;if($('#pFc').checked)c+=n;if($('#pMc').checked)c+=n;if($('#pL').checked)c++;$('#pMsg').textContent=`目前勾選共 ${c} 頁。`}));
-document.querySelectorAll('[data-k]').forEach(i=>i.addEventListener('input',render));
+$('#doPrint').addEventListener('click',doPrint);
+$('#doClear').addEventListener('click',()=>{if(!$('#doClear').dataset.ok){$('#doClear').dataset.ok=1;$('#doClear').textContent='再按一次確認清除';return}try{localStorage.removeItem(SK)}catch(e){}document.querySelectorAll('[data-k]').forEach(i=>{i.value=i.defaultValue});gdI.value=todayISO();delete $('#doClear').dataset.ok;$('#doClear').textContent='清除已填資料';render()});
+['pFw','pFc','pMw','pMc','pN','pL'].forEach(id=>$('#'+id).addEventListener('change',render));
+document.querySelectorAll('[data-k]').forEach(i=>{i.addEventListener('input',render);i.addEventListener('change',render)});
 render();
 }
 </script>
