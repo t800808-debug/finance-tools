@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-build="v20261227">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>跨境傳承規劃入門</title>
+<style data-own>
+:root{
+  --navy:#14213D; --gold:#B8923A; --gold-lt:#E4D3A6; --ink:#1C2433; --body:#3A4356; --muted:#6B7280;
+  --rule:#D9DDE5; --pale:#F3F4F7; --bg:#0E1526; --white:#FFFFFF;
+  --font:"Microsoft JhengHei","PingFang TC","Noto Sans TC","Noto Sans CJK TC",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);overflow:hidden;font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased}
+#stage{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;background:var(--white);overflow:hidden}
+.slide{position:absolute;inset:0;padding:44px 72px 0;display:none;background:var(--white)}
+.slide.active{display:block}
+.slide.dark{background:var(--navy);color:var(--white)}
+
+/* header & footer */
+.hd{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;font-weight:700;color:var(--gold);letter-spacing:.04em;padding-bottom:10px;border-bottom:1px solid var(--rule)}
+.hd .pg{color:var(--muted);font-weight:400;letter-spacing:0}
+.ft{position:absolute;left:72px;right:72px;bottom:22px;font-size:12px;color:var(--muted)}
+h2{font-size:38px;line-height:1.25;color:var(--navy);font-weight:700;margin-top:22px}
+.sub{font-size:20px;line-height:1.5;color:var(--body);margin-top:8px}
+.k{font-size:15px;font-weight:700;color:var(--gold);letter-spacing:.04em}
+.m{color:var(--muted)}
+.g{color:var(--gold)}
+.n{color:var(--navy)}
+b,strong{font-weight:700}
+p,li{font-size:18px;line-height:1.6;color:var(--body)}
+ul.l{list-style:none}
+ul.l li{position:relative;padding-left:18px;margin-bottom:8px}
+ul.l li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:6px;background:var(--gold)}
+.en{font-size:13px;color:var(--muted);font-style:italic;letter-spacing:.02em}
+
+/* layout helpers */
+.row{display:flex;gap:0}
+.col{flex:1;padding:0 28px;border-left:1px solid var(--rule)}
+.col:first-child{padding-left:0;border-left:none}
+.col:last-child{padding-right:0}
+.hr{height:1px;background:var(--rule);margin:22px 0}
+.big{font-size:76px;line-height:1;font-weight:700;color:var(--gold)}
+.big small{font-size:30px}
+.mid{font-size:30px;line-height:1.2;font-weight:700;color:var(--navy)}
+.concl{position:absolute;left:72px;right:72px;bottom:56px;padding-top:14px;border-top:1.5px solid var(--navy);font-size:19px;font-weight:700;color:var(--navy);line-height:1.5}
+.concl .g{font-weight:700}
+
+/* tables */
+table.gl td{font-size:16px;padding:8px 12px;line-height:1.4}
+table{border-collapse:collapse;width:100%}
+th,td{font-size:17px;line-height:1.45;text-align:left;padding:12px 12px;border-bottom:1px solid var(--rule);vertical-align:middle;color:var(--body)}
+th{font-size:15px;color:var(--muted);font-weight:700;border-bottom:1.5px solid var(--navy)}
+td:first-child{font-weight:700;color:var(--navy)}
+td.hl,th.hl{background:#F7F1E3}
+.ok{color:var(--navy);font-weight:700}
+.ng{color:var(--gold);font-weight:700}
+
+/* bars */
+.bars{position:relative}
+.br{display:flex;align-items:center;margin-bottom:22px}
+.br .lb{width:220px;font-size:17px;font-weight:700;color:var(--navy);flex:none}
+.br .tr{flex:1;display:flex;align-items:center;border-left:1.5px solid var(--ink);height:54px}
+.br .b{height:54px;width:var(--w);background:var(--rule);display:flex;align-items:center;justify-content:center;color:var(--white);font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden}
+.br .b.navy{background:var(--navy)}.br .b.gold{background:var(--gold)}.br .b.lt{background:var(--gold-lt);color:var(--navy)}
+.br .v{margin-left:14px;font-size:26px;font-weight:700;color:var(--navy);white-space:nowrap}
+.br .v.g{color:var(--gold)}
+.stack{display:flex;height:72px;width:100%}
+.stack div{width:var(--w);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:16px;font-weight:700;line-height:1.3;color:var(--white);overflow:hidden;white-space:nowrap}
+.s-navy{background:var(--navy)}.s-gold{background:var(--gold)}.s-lt{background:var(--gold-lt);color:var(--navy)!important}
+
+/* dark slides */
+.dark .cover-t{position:absolute;left:96px;right:96px;bottom:300px;font-size:60px;line-height:1.2;font-weight:700;color:var(--white)}
+.dark .cover-s{position:absolute;left:96px;right:96px;top:440px;font-size:23px;line-height:1.6;color:var(--gold)}
+.dark .cover-m{position:absolute;left:96px;bottom:54px;font-size:15px;color:#AEB6C6;letter-spacing:.04em}
+.dark .sec-k{position:absolute;left:96px;top:250px;font-size:20px;font-weight:700;color:var(--gold);letter-spacing:.08em}
+.dark .sec-t{position:absolute;left:96px;right:96px;top:290px;font-size:48px;line-height:1.3;font-weight:700;color:var(--white)}
+.dark .sec-d{position:absolute;left:96px;right:300px;top:440px;font-size:20px;line-height:1.7;color:#C9CFDA}
+.dark .pgd{position:absolute;right:72px;bottom:24px;font-size:13px;color:var(--gold)}
+.dark li,.dark p{color:inherit}
+.goldline{position:absolute;left:96px;width:64px;height:3px;background:var(--gold)}
+
+/* drill-down link */
+.drill{display:flex;align-items:center;justify-content:space-between;gap:24px;border-top:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);padding:14px 4px;cursor:pointer;text-decoration:none;color:var(--navy);transition:background .2s}
+.drill:hover{background:#F7F1E3}
+.drill .q{font-size:20px;font-weight:700}
+.drill .go{font-size:16px;font-weight:700;color:var(--gold);white-space:nowrap}
+.backlink{cursor:pointer;color:var(--gold);font-weight:700;font-size:15px;border-bottom:1px solid var(--gold);padding-bottom:2px}
+
+/* notes */
+aside.notes{display:none}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:34vh;overflow:auto;background:#FBFBFC;border-top:2px solid var(--gold);padding:16px 28px 20px;font-size:16px;line-height:1.7;color:var(--body);display:none;z-index:20}
+#notes.on{display:block}
+#notes .t{font-size:13px;font-weight:700;color:var(--gold);letter-spacing:.06em;margin-bottom:4px}
+
+/* controls */
+#ctl{position:fixed;right:16px;bottom:14px;display:flex;align-items:center;gap:6px;z-index:30;opacity:.45;transition:opacity .2s;font-family:var(--font)}
+#ctl:hover{opacity:1}
+#ctl button{background:rgba(20,33,61,.9);color:#fff;border:1px solid rgba(184,146,58,.6);height:34px;min-width:34px;padding:0 10px;font-size:14px;font-family:var(--font);cursor:pointer}
+#ctl button:hover{background:var(--gold)}
+#ctl .cnt{color:#fff;background:rgba(20,33,61,.9);height:34px;line-height:34px;padding:0 12px;font-size:14px;border:1px solid rgba(184,146,58,.6)}
+#backBtn{display:none}
+#backBtn.on{display:inline-block;background:var(--gold)!important}
+
+/* TOC */
+#toc{position:fixed;inset:0;background:rgba(14,21,38,.96);z-index:40;display:none;overflow:auto;padding:48px 8vw}
+#toc.on{display:block}
+#toc h3{color:var(--gold);font-size:15px;letter-spacing:.1em;margin:22px 0 6px}
+#toc a{display:block;color:#E8EBF1;text-decoration:none;font-size:17px;line-height:1.5;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);cursor:pointer}
+#toc a:hover{color:var(--gold)}
+#toc a .no{display:inline-block;width:48px;color:#8C95A8}
+#toc a.sub{padding-left:48px;color:#E4D3A6}
+#toc .close{position:fixed;right:28px;top:20px;color:#fff;font-size:15px;cursor:pointer;border:1px solid rgba(255,255,255,.3);padding:6px 14px}
+
+/* motion */
+.slide.active .rv{animation:rv .6s ease both}
+.slide.active .rv:nth-of-type(1){animation-delay:.05s}
+.slide.active .d1{animation-delay:.15s!important}.slide.active .d2{animation-delay:.35s!important}.slide.active .d3{animation-delay:.55s!important}.slide.active .d4{animation-delay:.75s!important}.slide.active .d5{animation-delay:.95s!important}
+.slide.active .grow{animation:grow 1.1s cubic-bezier(.2,.7,.2,1) both;animation-delay:.4s}
+@keyframes rv{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes grow{from{width:0}to{width:var(--w)}}
+body.static .slide.active .rv,body.static .slide.active .grow{animation:none}
+@media (prefers-reduced-motion:reduce){.slide.active .rv,.slide.active .grow{animation:none}}
+@media print{#ctl,#notes,#toc{display:none!important}}
+/* clickable terms */
+.col[data-go]{cursor:pointer;transition:background .2s}
+.col[data-go]:hover{background:#F7F1E3}
+.more{display:inline-block;margin-top:14px;font-size:16px;font-weight:700;color:var(--gold);border-bottom:1px solid var(--gold);padding-bottom:2px}
+#fsBtn.nofs{display:none}
+@media (hover:none){#ctl{opacity:.9}}
+
+/* tax calculation rows */
+.cr{display:grid;grid-template-columns:160px 260px 1fr;column-gap:18px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule)}
+.cr:last-child{border-bottom:none}
+.ch{font-size:15px;color:var(--muted);padding:0 0 8px}
+.cr .lb{font-size:17px;font-weight:700;color:var(--navy)}
+.cr .tr{display:flex;align-items:center;border-left:1.5px solid var(--ink);height:46px}
+.cr .b{height:46px;width:var(--w);background:var(--rule)}.cr .b.lt{background:var(--gold-lt)}.cr .b.gold{background:var(--gold)}
+.cr .v{margin-left:12px;font-size:26px;font-weight:700;color:var(--navy)}.cr .v.g{color:var(--gold)}
+.cr .f{font-size:19px;line-height:1.4;color:var(--ink)}
+.s{font-size:15px;line-height:1.5;color:var(--muted)}
+.ir>div{flex:1}.iv{font-size:24px;line-height:1.4;font-weight:700;color:var(--navy)}.iv.g{color:var(--gold)}
+
+/* edit mode */
+#ebar,#epanel,#draft{display:none;font-family:var(--font)}
+body.editing #ebar{display:flex}
+body.editing #editBtn,body.editing #fsBtn,body.editing #tocBtn{display:none}
+#ebar{position:fixed;left:0;right:0;top:0;z-index:35;background:#fff;border-bottom:1.5px solid var(--gold);padding:8px 14px;gap:6px;align-items:center;flex-wrap:wrap}
+#ebar button,#draft button{height:34px;padding:0 11px;font:14px var(--font);color:var(--navy);background:#fff;border:1px solid var(--rule);cursor:pointer}
+#ebar button:hover:not(:disabled),#draft button:hover{border-color:var(--gold)}
+#ebar button:disabled{color:#B4BAC6;cursor:default}
+#ebar .sep{width:1px;height:22px;background:var(--rule);margin:0 4px}
+#eGold{color:var(--gold)!important;font-weight:700!important}#eNavy{font-weight:700!important}
+#eMsg{margin-left:auto;font-size:14px;color:var(--muted);padding:0 8px}#eMsg.w{color:#A23B3B;font-weight:700}
+#ebar #eSave{background:var(--gold);border-color:var(--gold);color:#fff;font-weight:700}
+#ebar #eDone{background:var(--navy);border-color:var(--navy);color:#fff}
+#epanel{position:fixed;left:0;top:52px;bottom:0;width:300px;overflow:auto;background:#fff;border-right:1px solid var(--rule);z-index:32;padding:6px 0 80px}
+body.editing #epanel.on{display:block}
+#epanel h4{font-size:13px;color:var(--gold);letter-spacing:.06em;padding:14px 14px 6px}
+.erow{display:grid;grid-template-columns:22px 26px 1fr;align-items:center;padding:7px 12px 7px 8px;border-bottom:1px solid #EEF0F4;cursor:pointer;font-size:14px;line-height:1.4;color:var(--body);background:#fff}
+.erow .no{color:var(--muted);font-size:13px}
+.erow .grip{cursor:grab;color:#9AA2B1;touch-action:none;user-select:none;-webkit-user-select:none;font-size:17px;padding:6px 0}
+.erow.on{background:#F7F1E3;color:var(--navy);font-weight:700}
+.erow.drag{outline:2px solid var(--gold);opacity:.85}
+.erow .ops{display:none;grid-column:3;gap:4px;margin-top:5px}
+.erow.on .ops{display:flex}
+.erow .ops button{height:28px;min-width:30px;padding:0 8px;font:13px var(--font);background:#fff;border:1px solid var(--rule);color:var(--navy);cursor:pointer}
+.erow .ops button:hover{border-color:var(--gold)}
+body.editing [contenteditable=true]{outline:1px dashed transparent;outline-offset:3px;cursor:text;min-width:12px}
+body.editing [contenteditable=true]:hover{outline-color:var(--gold)}
+body.editing [contenteditable=true]:focus{outline:2px solid var(--gold)}
+body.editing .slide.active .rv,body.editing .slide.active .grow{animation:none}
+body.editing .col[data-go]:hover,body.editing .drill:hover{background:none}
+#notesBody{white-space:pre-wrap}
+#draft{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:45;background:#fff;border:1.5px solid var(--gold);padding:12px 16px;gap:10px;align-items:center;font-size:15px;color:var(--navy);width:max-content;max-width:94vw;flex-wrap:wrap}
+#draft.on{display:flex}
+@media (max-width:899px){#ctl{left:8px;right:8px;justify-content:flex-end}#ebar .sep{display:none}#eMsg{order:9;width:100%;margin:0}}
+@media print{#ctl,#notes,#toc,#ebar,#epanel,#draft{display:none!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- ═══════════════════════════ MAIN DECK ═══════════════════════════ -->
+
+<section class="slide dark" data-deck="main" data-title="封面" data-id="sw8rcx7">
+  <div class="goldline rv" style="top:300px"></div>
+  <div class="cover-t rv d1" style="bottom:auto;top:200px">跨境傳承規劃入門</div>
+  <div class="cover-s rv d2" style="top:330px">父母是台灣人、孩子是美國人：<br>信託、投資公司、保險怎麼選</div>
+  <div class="cover-m rv d3">以美國稅法 26 U.S.C. §2105(a)、§101(a) 為核心的白話解說　·　按 → 開始</div>
+  <aside class="notes">這份簡報是給完全沒有接觸過美國稅法的客戶看的。依序介紹信託、投資公司，最後是保險；每個名詞都會先拆開解釋。投資公司章節有一個可以點進去的補充：子女持股低於 10% 的隱憂。</aside>
+</section>
+
+<section class="slide" data-deck="main" data-title="今天要一起看的三種傳承工具" data-id="sthxg3f">
+  <div class="hd"><span>開場</span><span class="pg">2 / 23</span></div>
+  <h2 class="rv">今天要一起看的三種傳承工具</h2>
+  <p class="sub rv d1">每一種工具，都從同一個角度看：美國遺產稅、美國子女的所得稅、台灣端的稅，三關怎麼過。</p>
+  <div class="row" style="margin-top:56px">
+    <div class="col rv d2">
+      <div class="k">第一部分</div>
+      <div class="mid" style="margin:8px 0 18px">台灣信託</div>
+      <ul class="l"><li>信託是什麼？三個角色</li><li>美國怎麼看台灣的信託</li><li>傳承前後，稅負有什麼不同</li></ul>
+    </div>
+    <div class="col rv d3">
+      <div class="k">第二部分</div>
+      <div class="mid" style="margin:8px 0 18px">台灣投資公司</div>
+      <ul class="l"><li>美國的三個反避稅規則</li><li>子女持股 vs 日後繼承</li><li>補充：子女持股低於 10% 的隱憂</li></ul>
+    </div>
+    <div class="col rv d4">
+      <div class="k">第三部分</div>
+      <div class="mid" style="margin:8px 0 18px">人壽保險</div>
+      <ul class="l"><li>兩條關鍵的美國法條</li><li>保險金要通過的四道關卡</li><li>投保前要確認的五件事</li></ul>
+    </div>
+  </div>
+  <div class="ft">僅供參考・不構成法律或稅務意見，個案請洽美國與台灣專業稅務顧問</div>
+  <aside class="notes">這頁只介紹今天的三種工具與觀察角度，先不下結論。依序講信託、投資公司，最後講保險，結論留到保險章節與比較表再揭曉。</aside>
+</section>
+
+<section class="slide" data-deck="main" data-title="在美國稅法眼中，誰算「美國人」？" data-id="sw1s5l9">
+  <div class="hd"><span>開場</span><span class="pg">3 / 23</span></div>
+  <h2 class="rv">在美國稅法眼中，誰算「美國人」？</h2>
+  <p class="sub rv d1">美國稅務人（U.S. Person）的全球收入，都要向美國報稅。</p>
+  <div class="row" style="margin-top:34px">
+    <div style="flex:1.55;padding-right:40px">
+      <div class="rv d2" style="display:flex;gap:24px;padding:14px 0;border-bottom:1px solid var(--rule)"><div class="mid" style="width:200px;font-size:24px">美國公民</div><p style="flex:1">在美國出生、或父母一方為美國公民而取得身分。即使從小住台灣、沒有美國收入，也一樣是美國稅務人。</p></div>
+      <div class="rv d3" style="display:flex;gap:24px;padding:14px 0;border-bottom:1px solid var(--rule)"><div class="mid" style="width:200px;font-size:24px">綠卡持有人</div><p style="flex:1">拿到美國永久居留權，就是稅務居民，即使人不在美國。</p></div>
+      <div class="rv d4" style="display:flex;gap:24px;padding:14px 0"><div class="mid" style="width:200px;font-size:24px">在美停留夠久</div><p style="flex:1">「實質居住測試」：當年在美 ≥ 31 天，且「當年天數＋前一年 ÷ 3＋前兩年 ÷ 6」≥ 183 天。</p></div>
+    </div>
+    <div class="rv d5" style="flex:1;border-left:1px solid var(--rule);padding-left:36px">
+      <div class="k">以上都不是</div>
+      <div class="mid" style="margin:6px 0 2px">非居民外國人</div>
+      <div class="en">Nonresident Alien（NRA）</div>
+      <p style="margin-top:14px">本規劃中的台灣父母，通常就是 NRA。</p>
+      <p style="margin-top:14px"><b class="g">特別注意</b>　遺產稅的「居民」不是看 183 天，而是看「住所」（Domicile）：打算長期定居在哪裡。父母若常赴美長住，可能被認定在美國有住所，整套規劃就不適用。</p>
+    </div>
+  </div>
+  <div class="ft">僅供參考・不構成法律或稅務意見，個案請洽美國與台灣專業稅務顧問</div>
+  <aside class="notes">重點：子女有美國護照就是美國稅務人，哪怕從沒住過美國。父母要確認是 NRA，而且不要在美國建立住所（例如長期定居、拿綠卡）。</aside>
+</section>
+
+<section class="slide" data-deck="main" data-title="美國的兩道稅：遺產稅 vs 所得稅" data-id="s4u4azy">
+  <div class="hd"><span>開場</span><span class="pg">4 / 23</span></div>
+  <h2 class="rv">美國的兩道稅：遺產稅 vs 所得稅</h2>
+  <p class="sub rv d1">一道看「留下財產的人」，一道看「收到錢的美國人」。</p>
+  <div class="row" style="margin-top:38px">
+    <div class="col rv d2">
+      <div class="k">對留下財產的人課</div>
+      <div class="mid" style="margin:6px 0 2px">遺產稅</div><div class="en">Estate Tax</div>
+      <ul class="l" style="margin-top:16px"><li>財產傳承給下一代時，針對留下來的財產課稅</li><li>對 NRA 只課「美國境內財產」（美股、美國房地產等）</li><li>NRA 的免稅額只有 <b class="n">US$60,000</b>，稅率最高 <b class="n">40%</b></li></ul>
+    </div>
+    <div class="col rv d3">
+      <div class="k">對收到錢的美國人課</div>
+      <div class="mid" style="margin:6px 0 2px">所得稅</div><div class="en">Income Tax</div>
+      <ul class="l" style="margin-top:16px"><li>美國稅務人的全球收入都要申報</li><li>子女從保險、信託、公司拿到錢，要判斷算不算「所得」</li><li>算所得 → 依子女的稅率課稅</li></ul>
+    </div>
+  </div>
+  <div class="concl rv d4">美國沒有「繼承稅」：子女單純繼承財產本身不算所得（§102），<span class="g">但財產之後產生的利息、股利、增值就要課</span>。規劃目標是兩道稅都避開，而且以後也不要一直被課。</div>
+  <div class="ft">僅供參考・不構成法律或稅務意見，個案請洽美國與台灣專業稅務顧問</div>
+  <aside class="notes">這頁是整份簡報的地圖：遺產稅看父母那端、所得稅看子女那端。後面每種工具都用這兩道稅加上台灣端來檢驗。</aside>
+</section>
+
+<!-- ── 第一部分 信託 ── -->
+<section class="slide dark" data-deck="main" data-title="第一部分｜台灣信託" data-id="s5vn4r9">
+  <div class="sec-k rv">第一部分</div>
+  <div class="sec-t rv d1">台灣信託：父母在世時好用，<br>之後要提早安排</div>
+  <div class="pgd">5 / 23</div>
+  <aside class="notes">進入信託。很多客戶以為信託可以讓錢免稅，這一節要說清楚信託的定位。</aside>
+</section>
+
+<section class="slide" data-deck="main" data-title="信託是什麼？三個角色，一份契約" data-id="sk9mjgt">
+  <div class="hd"><span>第一部分｜信託</span><span class="pg">6 / 23</span></div>
+  <h2 class="rv">信託是什麼？三個角色，一份契約</h2>
+  <div class="rv d1" style="display:flex;align-items:flex-start;margin-top:34px">
+    <div style="flex:1"><div class="mid" style="font-size:26px">委託人</div><div class="en">Grantor / Settlor</div><p style="margin-top:8px">把財產交出去的人<br><b class="n">本規劃：父母</b></p></div>
+    <div style="width:130px;text-align:center;padding-top:10px"><div class="k" style="font-size:13px">交付財產</div><div style="height:2px;background:var(--gold);margin:8px 10px;position:relative"><span style="position:absolute;right:-4px;top:-5px;border-left:9px solid var(--gold);border-top:6px solid transparent;border-bottom:6px solid transparent"></span></div></div>
+    <div style="flex:1"><div class="mid" style="font-size:26px">受託人</div><div class="en">Trustee</div><p style="margin-top:8px">依契約管理財產的人<br><b class="n">通常是銀行</b></p></div>
+    <div style="width:130px;text-align:center;padding-top:10px"><div class="k" style="font-size:13px">依約分配</div><div style="height:2px;background:var(--gold);margin:8px 10px;position:relative"><span style="position:absolute;right:-4px;top:-5px;border-left:9px solid var(--gold);border-top:6px solid transparent;border-bottom:6px solid transparent"></span></div></div>
+    <div style="flex:1"><div class="mid" style="font-size:26px">受益人</div><div class="en">Beneficiary</div><p style="margin-top:8px">享受財產利益的人<br><b class="n">父母本人或子女</b></p></div>
+  </div>
+  <div class="hr"></div>
+  <table class="rv d2" style="margin-top:4px">
+    <tbody><tr><td style="width:190px">自益信託</td><td>受益人＝委託人自己。父母把錢交給銀行管理，利益還是父母自己享有。</td></tr>
+    <tr><td>他益信託</td><td>受益人＝別人（例如子女）。等於把財產利益送給子女，台灣視為贈與。</td></tr>
+    <tr><td>可撤銷信託</td><td>委託人保留隨時收回財產、修改契約的權利。</td></tr>
+    <tr><td>不可撤銷信託</td><td>簽約後委託人不能任意收回或修改，財產真正和委託人分開。</td></tr>
+  </tbody></table>
+  <div class="ft">僅供參考・不構成法律或稅務意見，個案請洽美國與台灣專業稅務顧問</div>
+  <aside class="notes">自益／他益看「錢最後是誰享有」，可撤銷／不可撤銷看「父母還能不能反悔」。這兩組概念會決定美國怎麼看這個信託。</aside>
+</section>
+
+<section class="slide" data-deck="main" data-title="美國怎麼看台灣的信託？兩種身分" data-id="sfftdft">
+  <div class="hd"><span>第一部分｜信託</span><span class="pg">7 / 23</span></div>
+  <h2 class="rv">美國怎麼看台灣的信託？兩種身分</h2>
+  <p class="sub rv d1">受託人在台灣的信託，在美國稅法上是「外國信託」，再依「收益算誰的」分成兩種。</p>
+  <div class="row" style="margin-top:36px">
+    <div class="col rv d2">
+      <div class="k">FGT</div>
+      <div class="mid" style="margin:6px 0 2px">外國委託人信託</div><div class="en">Foreign Grantor Trust</div>
+      <ul class="l" style="margin-top:16px"><li>收益「算委託人（父母）的」，美國把信託當作透明的</li><li>通常要符合：可撤銷，或父母（及配偶）是父母在世期間唯一受益人</li><li>美國子女收到分配＝收到外國人的贈與，原則上不課美國稅，只需申報</li></ul>
+    </div>
+    <div class="col rv d3">
+      <div class="k">FNGT</div>
+      <div class="mid" style="margin:6px 0 2px">外國非委託人信託</div><div class="en">Foreign Non-Grantor Trust</div>
+      <ul class="l" style="margin-top:16px"><li>信託自己是獨立的納稅主體，收益不再算父母的</li><li>傳承發生後，FGT 會自動轉成 FNGT</li><li>分配給美國子女的收益要課稅；累積多年才分配，稅會更重</li></ul>
+    </div>
+  </div>
+  <div class="ft">僅供參考・不構成法律或稅務意見，個案請洽美國與台灣專業稅務顧問</div>
+  <aside class="notes">FGT 的關鍵字是「透明」：美國把收益直接看成父母的，而父母是 NRA，台灣資產的收益美國不管。FNGT 則是信託自己變成納稅人，美國子女從它拿錢就要面對美國所得稅。</aside>
+</section>
+
+<section class="slide" data-deck="main" data-title="同一個信託，傳承前後稅負大不同" data-id="s4tdz80">
+  <div class="hd"><span>第一部分｜信託</span><span class="pg">8 / 23</span></div>
+  <h2 class="rv">同一個信託，傳承前後稅負大不同</h2>
+  <div style="position:relative;margin-top:40px;height:4px;background:var(--rule)" class="rv d1">
+    <div style="position:absolute;left:0;width:48%;height:4px;background:var(--navy)"></div>
+    <div style="position:absolute;left:48%;top:-9px;width:22px;height:22px;background:var(--gold);transform:translateX(-50%) rotate(45deg)"></div>
+  </div>
+  <div class="row" style="margin-top:18px">
+    <div class="col rv d2" style="flex:1">
+      <div class="k">階段一｜父母在世期間（FGT）</div>
+      <ul class="l" style="margin-top:14px"><li>信託收益算父母的，美國不課</li><li>子女收到分配＝外國人贈與，不課美國稅</li><li>超過 US$100,000 要申報 Form 3520</li><li><b class="n">整體負擔輕</b></li></ul>
+    </div>
+    <div class="col rv d3" style="flex:1.1">
+      <div class="k">階段二｜傳承發生後（FNGT）</div>
+      <ul class="l" style="margin-top:14px"><li>當年收益當年分配：子女依一般規則課稅</li><li>收益累積多年才分配：適用「回溯課稅」，用一般所得稅率並加計利息</li><li>資本利得失去優惠稅率</li><li>信託持有海外基金：可能碰到 PFIC 懲罰性課稅</li></ul>
+    </div>
+  </div>
+  <div class="concl rv d4">好消息：<span class="g">成本墊高（Step-up）</span>。傳承發生時，財產的「買進成本」重新以當時市價計算，之前漲的部分，子女日後賣出時不用課美國稅。</div>
+  <div class="ft">僅供參考・不構成法律或稅務意見，個案請洽美國與台灣專業稅務顧問</div>
+  <aside class="notes">回溯課稅（Throwback Rule）：信託把以前年度累積、沒分配的收益分給美國受益人時，美國會追溯計算稅額並加計利息。所以信託契約要事先規劃：傳承後轉為美國國內信託，或限期分配。</aside>
+</section>
+
+<section class="slide" data-deck="main" data-title="信託在台灣怎麼課稅？" data-id="srjl63l">
+  <div class="hd"><span>第一部分｜信託</span><span class="pg">9 / 23</span></div>
+  <h2 class="rv">信託在台灣怎麼課稅？</h2>
+  <p class="sub rv d1">看的是「什麼時候課」：簽約時、傳承時，還是每年。</p>
+  <table class="rv d2" style="margin-top:34px">
+    <tbody><tr><th style="width:190px">類型</th><th style="width:160px">課稅時點</th><th>怎麼課</th></tr>
+    <tr><td>他益信託</td><td class="g" style="font-weight:700">簽約時</td><td>簽訂契約時，就視為父母把財產贈與子女，要課台灣贈與稅（每年有免稅額可運用）。</td></tr>
+    <tr><td>自益信託</td><td class="g" style="font-weight:700">傳承時</td><td>簽約時不課稅；財產仍算父母的，傳承時併入遺產，課台灣遺產稅。</td></tr>
+    <tr><td>信託收益</td><td class="g" style="font-weight:700">每年</td><td>信託財產產生的利息、股利等收益，依台灣所得稅法歸屬實際受益人課所得稅。</td></tr>
+  </tbody></table>
+  <div class="concl rv d3">小結：信託在美國、台灣兩端都可能產生稅負。它的強項是讓財產<span class="g">「有紀律地被管理」</span>，關鍵在事先規劃好分配條款與時點。</div>
+  <div class="ft">僅供參考・不構成法律或稅務意見，個案請洽美國與台灣專業稅務顧問</div>
+  <aside class="notes">信託的台灣端稅負依自益或他益而不同。這頁刻意不和保險比較，留到保險章節再揭曉。</aside>
+</section>
+
+<!-- ── 第二部分 投資公司 ── -->
+<section class="slide dark" data-deck="main" data-title="第二部分｜台灣投資公司" data-id="spvb1kg">
+  <div class="sec-k rv">第二部分</div>
+  <div class="sec-t rv d1">台灣投資公司：<br>美國子女持股是稅務地雷</div>
+  <div class="pgd">10 / 23</div>
+  <aside class="notes">台灣常見用投資公司做資產傳承，但只要股東是美國人，美國稅法有一整套反避稅規則。</aside>
+</section>
+
+<section class="slide" data-deck="main" data-title="先認識三個美國反避稅規則" data-id="saugzvu">
+  <div class="hd"><span>第二部分｜投資公司</span><span class="pg">11 / 23</span></div>
+  <h2 class="rv">先認識三個美國反避稅規則</h2>
+  <p class="sub rv d1">美國擔心美國人把錢放在海外公司、不配息、不報稅，所以設了三道網。</p>
+  <div class="row" style="margin-top:34px">
+    <div class="col rv d2" data-go="rk-gates">
+      <div class="mid">CFC</div><div class="k" style="margin:4px 0 2px">受控外國公司</div><div class="en">Controlled Foreign Corporation</div>
+      <p style="margin-top:12px">美國股東（每人持股 10% 以上）合計持有一家外國公司超過 50%，就是 CFC。</p>
+      <span class="more">看 CFC 的兩道關卡 →</span>
+    </div>
+    <div class="col rv d3" data-go="rk-cfc">
+      <div class="mid">Subpart F</div><div class="k" style="margin:4px 0 2px">視同分配規則</div><div class="en">Subpart F Income</div>
+      <p style="margin-top:12px">CFC 的利息、股利、資本利得等被動收入，不論有沒有配息，都直接算進美國股東當年的所得。</p>
+      <span class="more">看例子：沒配息也要繳稅 →</span>
+    </div>
+    <div class="col rv d4" data-go="rk-pfic">
+      <div class="mid">PFIC</div><div class="k" style="margin:4px 0 2px">被動外國投資公司</div><div class="en">Passive Foreign Investment Company</div>
+      <p style="margin-top:12px">收入 75% 以上是被動收入，或資產 50% 以上用來產生被動收入。海外基金也多屬 PFIC。</p>
+      <span class="more">看例子：PFIC 怎麼課重稅 →</span>
+    </div>
+  </div>
+  <div class="concl rv d5">投資公司的收入幾乎全是被動收入：是 CFC 就被 Subpart F 每年課稅；不是 CFC，<span class="g">也很可能是 PFIC</span>。</div>
+  <div class="ft">僅供參考・不構成法律或稅務意見，個案請洽美國與台灣專業稅務顧問</div>
+  <aside class="notes">三個名詞的關係：先看是不是 CFC，是的話被動收入走 Subpart F 每年課稅；不是 CFC 也很可能是 PFIC。PFIC 預設課稅方式用最高稅率並加計利息，是美國稅法最懲罰性的規則之一。</aside>
+</section>
+
+<section class="slide" data-deck="main" data-title="投資公司的兩種持股安排" data-id="stvcm9l">
+  <div class="hd"><span>第二部分｜投資公司</span><span class="pg">12 / 23</span></div>
+  <h2 class="rv">投資公司的兩種持股安排</h2>
+  <div class="row" style="margin-top:30px">
+    <div class="col rv d1">
+      <div class="k">情境 A</div>
+      <div class="mid" style="font-size:26px;margin:6px 0 14px">美國子女現在就持股</div>
+      <ul class="l"><li>美國人合計持股超過 50% → 成為 CFC</li><li>投資收益每年直接算進子女所得，即使公司沒配息</li><li>持股不到 50%，也很可能被認定為 PFIC</li><li>每年要申報 Form 5471 或 8621</li></ul>
+    </div>
+    <div class="col rv d2">
+      <div class="k">情境 B</div>
+      <div class="mid" style="font-size:26px;margin:6px 0 14px">父母持股，日後由子女繼承</div>
+      <ul class="l"><li>父母在世時：股東是 NRA，美國不管</li><li>繼承之後：公司變成 CFC 或 PFIC</li><li>常見補救：「勾選實體」選擇（Check-the-box），讓公司在美國稅法上被視為透明，並取得成本墊高</li><li>時間點與程序要事先規劃</li></ul>
+    </div>
+  </div>
+  <a class="drill rv d3" data-go="rk-cover" style="margin-top:26px">
+    <span class="q">再問一句：如果每位子女持股都低於 10%，是不是就沒事？</span>
+    <span class="go">點此看隱憂（<span class="rc">8</span> 頁）→</span>
+  </a>
+  <div class="ft">台灣端：股權以公司淨值估價，有凍結資產價值效果；但另需考量未分配盈餘加徵 5%、股利課稅與營運成本。</div>
+  <aside class="notes">情境 A 常被問：那把每位子女壓在 10% 以下呢？點下方連結進入補充章節，用兩位子女的例子說明隱憂，看完按「返回主簡報」回到這頁。勾選實體選擇（Check-the-box Election）需由美國稅務律師操作，時點、表格和公司型態都有限制。</aside>
+</section>
+
+<section class="slide" data-deck="main" data-id="case-land" data-title="案例｜賣同一塊舊制土地：個人一關，公司兩關">
+  <div class="hd"><span>第二部分｜投資公司　台灣案例</span><span class="pg"></span></div>
+  <h2 class="rv">賣同一塊舊制土地：個人一關，公司兩關</h2>
+  <div class="row" style="margin-top:28px">
+    <div class="rv d1" style="width:318px;flex:none;padding-right:32px">
+      <div class="k">台中文心路「諾貝爾書城」</div>
+      <div class="big" style="margin-top:12px;white-space:nowrap">10.16<small> 億</small></div>
+      <p class="s" style="margin-top:10px">書城連同相鄰 2 棟透天的成交總價，2025 年 12 月成交</p>
+      <div class="k" style="margin-top:22px">什麼是「舊制土地」？</div>
+      <p style="font-size:16px;margin-top:4px">大致指民國 104 年底以前取得的土地。賣出的獲利免所得稅，只繳土地增值稅。</p>
+    </div>
+    <div class="rv d2" style="flex:1;border-left:1px solid var(--rule);padding-left:32px">
+      <table>
+        <tbody><tr><th style="width:178px">假設賣方是</th><th style="width:240px">個人</th><th>公司</th></tr>
+        <tr><td>土地增值稅</td><td>要繳</td><td>要繳</td></tr>
+        <tr><td>土地獲利</td><td class="ok">✓ 免所得稅</td><td class="ok">✓ 免營所稅（公司的所得稅）</td></tr>
+        <tr><td>建物部分</td><td>獲利併入個人所得稅</td><td>獲利課營所稅 20%，售價另有營業稅 5%</td></tr>
+        <tr><td>錢進到自己口袋</td><td class="ok">✓ 不用再繳</td><td class="hl"><b class="g">✕ 變成「股利」，再課一次所得稅</b><br><span class="s">28% 分開計稅，或併入綜所稅最高 40%</span></td></tr>
+      </tbody></table>
+    </div>
+  </div>
+  <div class="concl rv d3">公司持有能解決產權零碎、分配不均，<span class="g">代價是錢從公司到股東手上，要多過一關</span>。</div>
+  <div class="ft">成交價：實價登錄（ETtoday 報導）・稅負為假設比較，非該案賣方的實際情形・觀點整理自「R姐 廖嘉紅－財富傳承設計」臉書貼文</div>
+  <aside class="notes">用大家熟悉的新聞開場：台中文心路諾貝爾書城連同兩棟透天，賣了 10.16 億。很多長輩看到會想：不如開公司買土地，以後孩子分股份就好。
+公司持有確實能避免產權越分越碎，但要先知道出場成本。
+個人賣舊制土地：繳完土地增值稅，土地獲利免所得稅，錢就是自己的。
+公司賣舊制土地：土地獲利一樣免營所稅，但錢留在公司裡；要分給股東，就變成股利所得，要再課一次。
+提醒：新聞沒有說明賣方是個人還是公司，這裡只借用成交價，稅負是假設比較。民國 105 年以後取得的房地適用房地合一稅，算法不同。</aside>
+</section>
+
+<section class="slide" data-deck="main" data-id="case-cash" data-title="案例｜賣地賺 1 億，最後剩多少？">
+  <div class="hd"><span>第二部分｜投資公司　台灣案例</span><span class="pg"></span></div>
+  <h2 class="rv">賣地賺 1 億，最後剩多少？</h2>
+  <p class="sub rv d1">假設土地增值稅等都繳完後，還有 1 億元獲利。</p>
+  <div class="rv d2 calc" style="margin-top:20px">
+    <div class="cr ch" style="grid-template-columns:200px 430px 1fr"><div>怎麼持有、怎麼處理</div><div>剩下多少（萬元）</div><div>怎麼算</div></div>
+    <div class="cr" style="grid-template-columns:200px 430px 1fr"><div class="lb">個人直接出售</div><div class="tr"><div class="b grow" style="--w:70%"></div><span class="v">10,000</span></div>
+      <div><p class="f">不用再繳 ＝ <b class="n">10,000</b></p><p class="s">舊制土地的獲利免所得稅</p></div></div>
+    <div class="cr" style="grid-template-columns:200px 430px 1fr"><div class="lb">公司出售，分給股東</div><div class="tr"><div class="b gold grow" style="--w:50.3%"></div><span class="v g">7,178.9</span></div>
+      <div><p class="f">10,000 − 2,800 − 21.1 ＝ <b class="g">7,178.9</b></p><p class="s">股利所得稅 28% ＝ 2,800；健保補充保費 2.11%，單次最多以 1,000 萬計算 ＝ 21.1</p></div></div>
+    <div class="cr" style="grid-template-columns:200px 430px 1fr"><div class="lb">公司出售，留在公司</div><div class="tr"><div class="b lt grow" style="--w:66.5%"></div><span class="v">9,500</span></div>
+      <div><p class="f">10,000 − 500 ＝ <b class="n">9,500</b></p><p class="s">沒分配的盈餘加徵 5% ＝ 500。錢還在公司，日後分給股東，股利稅仍要繳</p></div></div>
+  </div>
+  <p class="rv d3" style="font-size:17px;margin-top:14px"><b class="g">留在公司也躲不掉遺產稅</b>　現金會墊高公司淨值，傳承時股權照淨值計入遺產，稅率最高 20%。</p>
+  <a class="drill rv d4" data-go="stmafwo" style="margin-top:16px">
+    <span class="q">如果股東是美國籍子女？美國端還要再算一次。</span>
+    <span class="go">點此看例三：配息 →</span>
+  </a>
+  <div class="ft">簡化示意・股東為台灣居住者、單次全額發放・非居住者的股利扣繳率為 21%・案例整理自「R姐 廖嘉紅－財富傳承設計」臉書貼文</div>
+  <aside class="notes">同樣是 1 億元獲利，看最後剩多少。
+個人直接出售：舊制土地獲利免所得稅，1 億元都是自己的。
+公司賣掉再分給股東：選 28% 分開計稅，繳 2,800 萬；健保補充保費 2.11%，單次最多以 1,000 萬計算，是 21.1 萬。合計 2,821.1 萬，剩 7,178.9 萬。分批發放時，補充保費會按次計算。
+留在公司不分：隔年要申報未分配盈餘，加徵 5%，也就是 500 萬，剩 9,500 萬可以繼續投資。但這是延後，不是免稅：日後分給股東，股利稅一樣要繳。
+遺產稅：錢留在公司會反映在股權淨值；錢在個人名下也同樣會計入遺產。差別在於公司這條路前面已經多了股利稅或 5% 的成本。
+補充保費上限：衛福部曾提出改為年度結算、上限提高到 5,000 萬元，目標 2027 年上路，2025 年 11 月行政院指示暫緩。說明前請再確認最新規定。
+股東如果是美國籍子女，點下方連結看例三，台灣繳完之後美國還要再算。</aside>
+</section>
+
+<!-- ── 第三部分 保險 ── -->
+<section class="slide dark" data-deck="main" data-title="第三部分｜人壽保險" data-id="s96h3rj">
+  <div class="sec-k rv">第三部分</div>
+  <div class="sec-t rv d1">人壽保險：為什麼是最乾淨的工具</div>
+  <div class="sec-d rv d2">看完信託和投資公司各自的限制，最後來看保險：兩條美國法條，一條管遺產稅，一條管所得稅。</div>
+  <div class="pgd">13 / 23</div>
+  <aside class="notes">前面看完信託和投資公司各自的限制，最後來看保險。</aside>
+</section>
+
+<section class="slide" data-deck="main" data-title="先認識保單上的三個角色" data-id="sfpm84l">
+  <div class="hd"><span>第三部分｜保險</span><span class="pg">14 / 23</span></div>
+  <h2 class="rv">先認識保單上的三個角色</h2>
+  <p class="sub rv d1">誰付錢、保誰、誰拿錢。</p>
+  <div class="row" style="margin-top:34px">
+    <div class="col rv d2"><div class="mid">要保人</div><div class="en">Policy Owner</div><p style="margin-top:12px">簽約、付保費的人，也是保單的「主人」。可以改受益人、解約、借款。</p><p style="margin-top:12px"><b class="g">本規劃：父母</b></p></div>
+    <div class="col rv d3"><div class="mid">被保險人</div><div class="en">Insured</div><p style="margin-top:12px">保險保障的對象。保險事故發生在這個人身上，保險公司才給付保險金。</p><p style="margin-top:12px"><b class="g">本規劃：父母</b></p></div>
+    <div class="col rv d4"><div class="mid">受益人</div><div class="en">Beneficiary</div><p style="margin-top:12px">最後收到保險金的人。可以指定一位或多位，也可以約定比例。</p><p style="margin-top:12px"><b class="g">本規劃：美國籍子女</b></p></div>
+  </div>
+  <div class="concl rv d5">美國稅法看「被保險人」決定遺產稅、看「受益人」決定所得稅、看「要保人」決定保單算誰的財產。<span class="g">三個角色放錯人，結果完全不同。</span></div>
+  <div class="ft">僅供參考・不構成法律或稅務意見，個案請洽美國與台灣專業稅務顧問</div>
+  <aside class="notes">很多客戶分不清要保人和被保險人。本規劃的標準安排是要保人與被保險人都是父母，受益人是美國子女。</aside>
+</section>
+
+<section class="slide" data-deck="main" data-title="法條①：§2105(a) 擋住美國遺產稅" data-id="sojvabe">
+  <div class="hd"><span>第三部分｜保險</span><span class="pg">15 / 23</span></div>
+  <h2 class="rv">法條①：§2105(a) 擋住美國遺產稅</h2>
+  <div class="row" style="margin-top:28px">
+    <div class="rv d1" style="flex:1;padding-right:36px">
+      <div class="k">26 U.S.C. §2105(a)｜Proceeds of life insurance</div>
+      <p style="font-family:Cambria,Georgia,serif;font-style:italic;font-size:21px;line-height:1.6;color:var(--navy);margin-top:14px">“For purposes of this subchapter, the amount receivable as insurance on the life of a nonresident not a citizen of the United States shall not be deemed property within the United States.”</p>
+    </div>
+    <div class="rv d2" style="flex:1;border-left:1px solid var(--rule);padding-left:36px">
+      <div class="k">白話翻譯</div>
+      <p style="margin-top:8px">就非居民外國人遺產稅的規定而言，以「非美國公民、也非美國居民」為被保險人的人壽保險給付，<b class="n">不視為美國境內的財產</b>。</p>
+      <div class="k" style="margin-top:20px">關鍵字</div>
+      <p style="margin-top:6px;font-size:16px"><b class="n">nonresident not a citizen</b>　非居民外國人，本規劃中的台灣父母<br><b class="n">deemed property within the U.S.</b>　會被美國課遺產稅的財產</p>
+    </div>
+  </div>
+  <div class="concl rv d3">結果：就算向美國保險公司投保，只要被保險人是 NRA，<span class="g">這筆保險金都不會被算進美國遺產稅</span>。</div>
+  <div class="ft">僅供參考・不構成法律或稅務意見，個案請洽美國與台灣專業稅務顧問</div>
+  <aside class="notes">§2105(a) 的效果是：保險金不算美國境內財產，所以不進 NRA 的美國遺產稅計算，連 US$60,000 的低免稅額問題都碰不到。</aside>
+</section>
+
+<section class="slide" data-deck="main" data-title="法條②：§101(a)(1) 擋住美國所得稅" data-id="sir6ljj">
+  <div class="hd"><span>第三部分｜保險</span><span class="pg">16 / 23</span></div>
+  <h2 class="rv">法條②：§101(a)(1) 擋住美國所得稅</h2>
+  <div class="row" style="margin-top:28px">
+    <div class="rv d1" style="flex:1;padding-right:36px">
+      <div class="k">26 U.S.C. §101(a)(1)｜General rule</div>
+      <p style="font-family:Cambria,Georgia,serif;font-style:italic;font-size:19px;line-height:1.6;color:var(--navy);margin-top:14px">“Except as otherwise provided in paragraphs (2) and (3), subsection (d), subsection (f), and subsection (j), gross income does not include amounts received (whether in a single sum or otherwise) under a life insurance contract, if such amounts are paid by reason of the death of the insured.”</p>
+    </div>
+    <div class="rv d2" style="flex:1;border-left:1px solid var(--rule);padding-left:36px">
+      <div class="k">白話翻譯</div>
+      <p style="margin-top:8px">除本條另有規定的例外，依人壽保險契約、因被保險人保險事故而給付的保險金，不論一次領或分期領，<b class="n">都不算受益人的所得</b>。</p>
+      <div class="k" style="margin-top:20px">關鍵字</div>
+      <p style="margin-top:6px;font-size:16px"><b class="n">gross income</b>　總所得，計算所得稅的基礎<br><b class="n">life insurance contract</b>　須符合美國 §7702 的壽險定義<br><b class="n">除外條款</b>　有償轉讓、分期給付、舊式保單、公司保單</p>
+    </div>
+  </div>
+  <div class="concl rv d3">結果：這條不看被保險人國籍。<span class="g">美國籍子女收到台灣父母的壽險保險金，原則上不用繳美國所得稅。</span></div>
+  <div class="ft">僅供參考・不構成法律或稅務意見，個案請洽美國與台灣專業稅務顧問</div>
+  <aside class="notes">§101(a) 不區分被保險人是不是美國人，所以台灣父母的保單、美國子女當受益人，也適用。法條英文為原文引用。</aside>
+</section>
+
+<section class="slide" data-deck="main" data-title="保險金要通過的四道關卡" data-id="s3qvmkt">
+  <div class="hd"><span>第三部分｜保險</span><span class="pg">17 / 23</span></div>
+  <h2 class="rv">一張圖看懂：保險金一路送到子女手上</h2>
+  <div class="rv d1" style="display:flex;align-items:center;margin-top:30px">
+    <div style="flex:1"><div class="mid" style="font-size:24px">台灣父母</div><p class="m" style="font-size:15px">要保人＋被保險人（NRA）</p></div>
+    <div style="width:110px;height:2px;background:var(--gold);position:relative"><span style="position:absolute;right:-4px;top:-5px;border-left:9px solid var(--gold);border-top:6px solid transparent;border-bottom:6px solid transparent"></span></div>
+    <div style="flex:1;padding-left:28px"><div class="mid" style="font-size:24px">保險公司</div><p class="m" style="font-size:15px">依契約給付保險金</p></div>
+    <div style="width:110px;height:2px;background:var(--gold);position:relative"><span style="position:absolute;right:-4px;top:-5px;border-left:9px solid var(--gold);border-top:6px solid transparent;border-bottom:6px solid transparent"></span></div>
+    <div style="flex:1;padding-left:28px"><div class="mid" style="font-size:24px">美國籍子女</div><p class="m" style="font-size:15px">受益人（美國稅務人）</p></div>
+  </div>
+  <table class="rv d2" style="margin-top:34px">
+    <tbody><tr><th style="width:170px">關卡</th><th style="width:200px">依據</th><th style="width:150px">結果</th><th>說明</th></tr>
+    <tr><td>美國遺產稅</td><td>§2105(a)</td><td class="ok">✓ 不課</td><td>保險金不算美國境內財產</td></tr>
+    <tr><td>美國所得稅</td><td>§101(a)</td><td class="ok">✓ 不課</td><td>壽險保險金不算受益人所得</td></tr>
+    <tr><td>台灣遺產稅</td><td>遺贈稅法 §16</td><td class="ok">✓ 原則不計入</td><td>指定受益人的保險金不計入遺產；國稅局可依「實質課稅原則」併入</td></tr>
+    <tr><td>台灣最低稅負</td><td>所得基本稅額條例</td><td class="ng">△ 定額內免計</td><td>要保人與受益人不同人時，死亡給付每戶有免計額度（依財政部公告）</td></tr>
+  </tbody></table>
+  <div class="ft">僅供參考・不構成法律或稅務意見，個案請洽美國與台灣專業稅務顧問</div>
+  <aside class="notes">台灣端提醒：實質課稅原則常見於高齡投保、短期內躉繳、帶病投保、密集投保、保費與保額接近等情況。最低稅負制的免計額度依財政部每年公告為準。</aside>
+</section>
+
+
+
+<section class="slide" data-deck="main" data-title="投保前一定要確認的五件事" data-id="skoyy6e">
+  <div class="hd"><span>第三部分｜保險</span><span class="pg">18 / 23</span></div>
+  <h2 class="rv">投保前一定要確認的五件事</h2>
+  <table class="rv d1" style="margin-top:26px">
+    <tbody><tr><td style="width:46px" class="g">01</td><td style="width:360px">保單要符合美國 §7702「壽險」定義</td><td>台灣的儲蓄險、高現金價值保單不一定通過；不通過時，只有「保額超過保單價值」那段能免稅。</td></tr>
+    <tr><td class="g">02</td><td>父母的身分以「傳承發生時」為準</td><td>若當時已拿到綠卡，或被認定在美國有住所，就不是 NRA，§2105(a) 不再適用。</td></tr>
+    <tr><td class="g">03</td><td>父母是否曾經放棄美國身分</td><td>曾放棄美籍或綠卡、屬於「受保護外籍人士」（§2801）者，美國子女收到財產可能被課移轉稅。</td></tr>
+    <tr><td class="g">04</td><td>子女要申報 Form 3520</td><td>一年內收到外國個人的贈與或遺贈合計超過 US$100,000 要申報。是「申報」不是「繳稅」，但漏報罰款很重。</td></tr>
+    <tr><td class="g">05</td><td>要保人維持是父母</td><td>不要把保單移轉給美國子女當要保人，以免涉及有償轉讓、保單價值被認定為子女資產等問題。</td></tr>
+  </tbody></table>
+  <div class="ft">僅供參考・不構成法律或稅務意見，個案請洽美國與台灣專業稅務顧問</div>
+  <aside class="notes">第一點最重要也最常被忽略。台灣保單是依台灣法規設計的，不會主動對照美國 §7702。投保前可請保險公司提供說明，或請美國 CPA 評估。</aside>
+</section>
+
+<!-- ── 第四部分 比較 ── -->
+<section class="slide dark" data-deck="main" data-title="第四部分｜比較與常見規劃組合" data-id="sgnnp48">
+  <div class="sec-k rv">第四部分</div>
+  <div class="sec-t rv d1">比較與常見規劃組合</div>
+  <div class="pgd">19 / 23</div>
+  <aside class="notes">最後把三種工具放在一起比較，並介紹高資產家庭常見的組合方式。</aside>
+</section>
+
+<section class="slide" data-deck="main" data-title="三種工具一次比較" data-id="s308pd6">
+  <div class="hd"><span>第四部分｜比較</span><span class="pg">20 / 23</span></div>
+  <h2 class="rv">三種工具一次比較</h2>
+  <table class="rv d1" style="margin-top:24px">
+    <tbody><tr><th style="width:150px"></th><th>信託（父母在世）</th><th>信託（傳承後）</th><th>投資公司（子女持股）</th><th class="hl n">人壽保險</th></tr>
+    <tr><td>美國遺產稅</td><td class="ok">✓ 台灣資產不課</td><td class="ok">✓ 台灣資產不課</td><td class="ok">✓ 台灣資產不課</td><td class="hl ok">✓ 不課（§2105a）</td></tr>
+    <tr><td>美國子女所得稅</td><td class="ok">✓ 視為贈與，不課</td><td class="ng">✕ 分配收益要課，累積更重</td><td class="ng">✕ 每年視同分配或 PFIC 重稅</td><td class="hl ok">✓ 保險金免稅</td></tr>
+    <tr><td>台灣遺贈稅</td><td class="ng">△ 他益課贈與稅</td><td>—</td><td class="ng">△ 淨值估價，可分年贈與</td><td class="hl ok">✓ 原則不計入</td></tr>
+    <tr><td>申報負擔</td><td>中（Form 3520）</td><td>高</td><td>很高（5471／8621）</td><td class="hl">低（Form 3520）</td></tr>
+    <tr><td>複雜度與成本</td><td>中</td><td>高</td><td>高</td><td class="hl">低</td></tr>
+    <tr><td>最適合</td><td>父母在世期間的資產管理</td><td>需事先寫好轉換條款</td><td>通常不建議子女持股</td><td class="hl"><b class="n">要確定傳給美國子女的部分</b></td></tr>
+  </tbody></table>
+  <p class="m rv d2" style="font-size:14px;margin-top:10px">✓ 有利　△ 視情況　✕ 不利</p>
+  <div class="ft">僅供參考・不構成法律或稅務意見，個案請洽美國與台灣專業稅務顧問</div>
+  <aside class="notes">保險欄位放在最後並以淡金色標示，因為它是唯一兩端都不課的工具。投資公司的美國遺產稅欄位是「台灣資產不課」，問題出在子女端。</aside>
+</section>
+
+<section class="slide" data-deck="main" data-title="高資產家庭常見的規劃組合" data-id="srojumx">
+  <div class="hd"><span>第四部分｜比較</span><span class="pg">21 / 23</span></div>
+  <h2 class="rv">高資產家庭常見的規劃組合</h2>
+  <p class="sub rv d1">信託負責紀律，保險負責確定傳承，資產規模大時用私募壽險結合兩者。</p>
+  <div class="rv d2" style="margin-top:30px">
+    <div style="display:flex;gap:30px;padding:16px 0;border-bottom:1px solid var(--rule)"><div class="big" style="font-size:44px;width:70px">1</div><div style="width:380px" class="mid">信託管理父母在世期間的資產</div><p style="flex:1">設計成外國委託人信託（FGT），契約中預先寫好：傳承發生後轉為美國國內信託，或在一定期限內分配完畢，避開回溯課稅。</p></div>
+    <div style="display:flex;gap:30px;padding:16px 0;border-bottom:1px solid var(--rule)"><div class="big" style="font-size:44px;width:70px">2</div><div style="width:380px" class="mid">保險承接「傳給美國子女」的那一塊</div><p style="flex:1">父母當要保人與被保險人、美國子女當受益人。確認保單符合 §7702，保險金兩端免稅。</p></div>
+    <div style="display:flex;gap:30px;padding:16px 0"><div class="big" style="font-size:44px;width:70px">3</div><div style="width:380px" class="mid">資產規模大：私募壽險 PPLI</div><p style="flex:1">總繳保費新台幣 3 億元以上可辦理。由信託持有符合 §7702 的保單，投資收益在保單內累積免稅。</p></div>
+  </div>
+  <div class="ft">僅供參考・不構成法律或稅務意見，個案請洽美國與台灣專業稅務顧問</div>
+  <aside class="notes">三層架構：信託負責管理與紀律、保險負責確定傳承、PPLI 負責大額資產的稅務效率。PPLI 下一頁詳細說明。</aside>
+</section>
+
+<section class="slide" data-deck="main" data-title="私募壽險 PPLI：辦理條件與運作方式" data-id="siasfdh">
+  <div class="hd"><span>第四部分｜比較</span><span class="pg">22 / 23</span></div>
+  <h2 class="rv">私募壽險 PPLI：辦理條件與運作方式</h2>
+  <div class="row" style="margin-top:30px">
+    <div class="rv d1" style="width:330px;padding-right:36px">
+      <div class="k">辦理門檻｜總繳保費</div>
+      <div class="big" style="font-size:120px;margin-top:10px">3<small> 億</small></div>
+      <div class="mid" style="font-size:24px;margin-top:8px">新台幣以上即可辦理</div>
+      <p class="m" style="font-size:14px;margin-top:18px;line-height:1.6">Private Placement Life Insurance：只對特定高資產客戶銷售、可放入多元投資標的的壽險保單。實際承保條件以承保機構規定為準。</p>
+    </div>
+    <div class="rv d2" style="flex:1;border-left:1px solid var(--rule);padding-left:36px">
+      <div class="k">除了保費門檻，還要符合</div>
+      <table style="margin-top:6px">
+        <tbody><tr><td style="width:250px">符合美國 §7702 壽險定義</td><td style="font-size:15px">通過美國的壽險測試，§101(a) 保險金免稅才適用。</td></tr>
+        <tr><td>投資標的要分散</td><td style="font-size:15px">保單帳戶投資須符合美國 §817(h) 分散規定。</td></tr>
+        <tr><td>不能自己指揮個別投資</td><td style="font-size:15px">「投資人控制原則」：只能選投資方針，個別買賣交給經理人；客戶直接下單，美國可能把收益認定為客戶自己的所得。</td></tr>
+        <tr><td>核保與資格審查</td><td style="font-size:15px">被保險人核保、財力證明、反洗錢與資金來源審查。</td></tr>
+      </tbody></table>
+      <p style="font-size:15px;margin-top:14px"><b class="n">優點</b>　投資收益在保單內累積免稅，交給美國子女時保險金免稅。<br><b class="g">要留意</b>　保單內投資仍有虧損風險；費用與流動性限制要先看清楚；台灣端稅務另需確認。</p>
+    </div>
+  </div>
+  <div class="ft">僅供參考・不構成法律或稅務意見，個案請洽美國與台灣專業稅務顧問</div>
+  <aside class="notes">PPLI 辦理門檻為總繳保費新台幣 3 億元以上。強調投資人控制原則：很多客戶以為可以像證券戶一樣自己下單，但這樣做美國可能否認整張保單的稅務效果。保單內投資有市場風險，非保本商品。</aside>
+</section>
+
+
+
+
+
+<section class="slide dark" data-deck="main" data-title="結語｜下一步與重要聲明" data-id="szq9x8p">
+  <div class="sec-k rv" style="top:110px">結語</div>
+  <div class="sec-t rv d1" style="top:150px">下一步與重要聲明</div>
+  <ol class="rv d2" style="position:absolute;left:120px;top:280px;width:620px;color:#fff;font-size:19px;line-height:1.7">
+    <li>盤點家族成員的身分：誰是美國人、父母是否有美國住所或綠卡</li>
+    <li>盤點現有保單是否符合美國 §7702，要保人、受益人安排是否正確</li>
+    <li>盤點現有信託、投資公司的持股結構與傳承後的安排</li>
+    <li>由美國稅務律師／CPA 與台灣會計師共同設計，兩邊規則同時對得上</li>
+  </ol>
+  <p class="rv d3" style="position:absolute;left:820px;right:72px;top:286px;font-size:14px;line-height:1.8;color:var(--gold-lt)">本資料僅為一般性說明，依可查得之美國法典條文整理，不構成法律、稅務或投資建議。各國稅法可能修正，實際適用依個案事實與主管機關認定為準。保險商品的投保、理賠與稅務效果，以保險契約條款及相關法令為準。</p>
+  <div class="pgd">23 / 23</div>
+  <aside class="notes">結尾提醒客戶：先做身分與資產盤點，再由兩地專業人士共同設計。</aside>
+</section>
+
+<!-- ═══════════════════════════ RISK BRANCH ═══════════════════════════ -->
+
+<section class="slide dark" data-deck="risk" data-id="rk-cover" data-title="子女持股低於 10%，就安全了嗎？">
+  <div class="sec-k rv">補充｜投資公司的隱憂</div>
+  <div class="sec-t rv d1">子女持股低於 10%，<br>就安全了嗎？</div>
+  <div class="sec-d rv d2">用兩位子女的簡單例子，看懂 CFC 與 PFIC。<br><span class="backlink" data-back="1">← 返回主簡報</span></div>
+  <div class="pgd">補充 1 / 8</div>
+  <aside class="notes">投資公司章節的補充。核心問題：美國籍子女持股壓在 10% 以下，是不是就沒事？答案是躲得掉 CFC、躲不掉 PFIC，而且傳承發生後照樣變 CFC。</aside>
+</section>
+
+<section class="slide" data-deck="risk" data-id="rk-gates" data-title="一家公司、兩位子女，以及 CFC 的兩道關卡">
+  <div class="hd"><span>補充｜先看設定</span><span class="pg">補充 2 / 8</span></div>
+  <h2 class="rv">一家公司、兩位子女，以及 CFC 的兩道關卡</h2>
+  <div class="row" style="margin-top:30px">
+    <div class="rv d1" style="width:420px;padding-right:40px">
+      <table>
+        <tbody><tr><td style="width:120px;font-weight:400;color:var(--muted)">公司淨值</td><td><b class="n" style="font-size:19px">US$1,000 萬</b></td></tr>
+        <tr><td style="font-weight:400;color:var(--muted)">每年獲利</td><td><b class="n" style="font-size:19px">US$50 萬</b></td></tr>
+        <tr><td style="font-weight:400;color:var(--muted)">美國稅率</td><td><b class="n">一般所得 37%｜資本利得 20%</b></td></tr>
+      </tbody></table>
+    </div>
+    <div class="rv d2" style="flex:1">
+      <div class="k m" style="color:var(--muted);font-weight:400">持股結構（甲、乙皆為美國籍）</div>
+      <div class="stack" style="margin-top:10px">
+        <div class="s-navy grow" style="--w:82%">父母（非美國人）<span>82%</span></div>
+        <div class="s-gold" style="--w:9%">甲<span>9%</span></div>
+        <div class="s-lt" style="--w:9%">乙<span>9%</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="row" style="margin-top:48px">
+    <div class="col rv d3"><div class="k">第一關｜個人</div><div class="mid" style="font-size:36px;margin:8px 0 6px">持股 ≥ 10%</div><p>才算「美國股東」</p></div>
+    <div class="col rv d4"><div class="k">第二關｜公司</div><div class="mid" style="font-size:36px;margin:8px 0 6px">美國股東合計 &gt; 50%</div><p>公司才是 CFC</p></div>
+  </div>
+  <div class="concl rv d5">甲、乙各 9%，第一關就沒過 → <span class="g">現在不是 CFC</span>。接下來看隱憂。</div>
+  <div class="ft">簡化示意・實際稅額依個案而定，請洽美國 CPA 試算</div>
+  <aside class="notes">兩道關卡：第一關看個人，持股 10% 以上才算美國股東；第二關看公司，美國股東合計超過 50% 才是 CFC。現在甲乙各 9%，第一關就沒過，所以公司不是 CFC。</aside>
+</section>
+
+<section class="slide" data-deck="risk" data-id="rk-pfic" data-title="例一｜躲過 CFC，卻被 PFIC 課重稅">
+  <div class="hd"><span>補充｜例一　現在</span><span class="pg">補充 3 / 8</span></div>
+  <h2 class="rv">躲過 CFC，卻被 PFIC 課重稅</h2>
+  <div class="row" style="margin-top:24px">
+    <div class="rv d1" style="width:262px;flex:none;padding-right:28px">
+      <div class="k" style="color:var(--muted);font-weight:400">甲的股份（萬美元）</div>
+      <table style="margin-top:6px">
+        <tbody><tr><td style="font-weight:400;color:var(--body);padding-left:0">成本</td><td style="text-align:right"><b class="n" style="font-size:20px">90</b></td></tr>
+        <tr><td style="font-weight:400;color:var(--body);padding-left:0">10 年後賣出</td><td style="text-align:right"><b class="n" style="font-size:20px">147</b></td></tr>
+        <tr><td style="font-weight:400;color:var(--body);padding-left:0">獲利</td><td style="text-align:right"><b class="g" style="font-size:20px">57</b></td></tr>
+      </tbody></table>
+      <p class="m" style="font-size:14px;margin-top:10px">公司每年賺 5%、不配息：<br>90 × 1.05 的 10 次方 ≈ 147</p>
+    </div>
+    <div class="rv d2 calc" style="flex:1;border-left:1px solid var(--rule);padding-left:30px">
+      <div class="cr ch"><div>甲要繳的稅（萬美元）</div><div></div><div>怎麼算</div></div>
+      <div class="cr"><div class="lb">一般股票（對照）</div><div class="tr"><div class="b grow" style="--w:28%"></div><span class="v">11</span></div>
+        <div><p class="f">57 × 20% ≈ <b class="n">11</b></p><p class="s">賣出時才繳一次，用資本利得稅率 20%</p></div></div>
+      <div class="cr"><div class="lb">PFIC ＋ QEF 選擇</div><div class="tr"><div class="b lt grow" style="--w:41%"></div><span class="v">16</span></div>
+        <div><p class="f">57 × 28.5% ≈ <b class="n">16</b></p><p class="s">10 年分年繳。假設盈餘一半是一般所得（37%）、一半是資本利得（20%），平均 28.5%</p></div></div>
+      <div class="cr"><div class="lb">PFIC 預設制度</div><div class="tr"><div class="b gold grow" style="--w:75%"></div><span class="v g">29</span></div>
+        <div><p class="f">稅 21 ＋ 利息 8 ＝ <b class="g">29</b></p><p class="s">57 ÷ 10 年 ＝ 每年 5.7；5.7 × 37% ≈ 2.1；2.1 × 10 年 ＝ 21</p></div></div>
+    </div>
+  </div>
+  <div class="rv d3" style="margin-top:20px;border-top:1.5px solid var(--navy);padding-top:14px;display:flex;align-items:flex-start">
+    <div style="width:262px;flex:none;padding-right:28px"><div class="mid" style="font-size:21px">利息 8 萬怎麼來？</div><p class="m" style="font-size:14px;margin-top:4px">美國當作每年都欠稅，補收利息（假設年利率 7%，複利）。右邊舉其中 4 年</p></div>
+    <div class="ir" style="flex:1;display:flex;padding-left:30px">
+      <div><p class="s">第 1 年的稅 2.1</p><p class="s">晚繳 9 年</p><p class="iv">1.8</p></div>
+      <div><p class="s">第 5 年的稅 2.1</p><p class="s">晚繳 5 年</p><p class="iv">0.8</p></div>
+      <div><p class="s">第 9 年的稅 2.1</p><p class="s">晚繳 1 年</p><p class="iv">0.1</p></div>
+      <div><p class="s">第 10 年的稅 2.1</p><p class="s">當年繳</p><p class="iv">0</p></div>
+      <div style="border-left:1px solid var(--rule);padding-left:22px"><p class="s">10 年的利息</p><p class="s">全部加總</p><p class="iv g">約 8</p></div>
+    </div>
+  </div>
+  <div class="ft">簡化示意・數字四捨五入至萬・未計 3.8% 淨投資所得稅與州稅・實際利率依美國國稅局公告，請洽美國 CPA 試算</div>
+  <aside class="notes">甲名下 9%，成本 90 萬。公司每年賺 5%、不配息，10 年後約 147 萬，賣掉獲利 57 萬。
+一般股票：57 × 20%，約 11 萬。
+QEF 選擇：每年依持股認列公司盈餘，假設一半是一般所得（37%）、一半是資本利得（20%），平均 28.5%，10 年累計約 16 萬。沒收到錢也要先繳，而且台灣公司每年要提供美國格式資料。
+PFIC 預設制度：把 57 萬平均攤回 10 年，每年 5.7 萬用最高稅率 37% 計稅，每年約 2.1 萬，10 年共 21 萬。前 9 年的稅視為遲繳，以假設年利率 7% 複利計息，加總約 8 萬。合計 29 萬，獲利的一半左右被稅和利息吃掉。</aside>
+</section>
+
+<section class="slide" data-deck="risk" data-id="rk-cfc" data-title="例二｜傳承發生後，公司直接變成 CFC">
+  <div class="hd"><span>補充｜例二　傳承發生後</span><span class="pg">補充 4 / 8</span></div>
+  <h2 class="rv">持股一合併，公司直接變成 CFC</h2>
+  <div class="rv d1" style="margin-top:30px">
+    <div style="display:flex;align-items:center;gap:24px"><div class="mid" style="width:100px;font-size:22px">現在</div>
+      <div class="stack" style="flex:1;height:62px"><div class="s-navy" style="--w:82%">父母<span>82%</span></div><div class="s-gold" style="--w:9%">甲<span>9%</span></div><div class="s-lt" style="--w:9%">乙<span>9%</span></div></div></div>
+    <div style="display:flex;align-items:center;gap:24px;margin-top:20px"><div class="mid" style="width:100px;font-size:22px">傳承後</div>
+      <div class="stack" style="flex:1;height:62px"><div class="s-gold grow" style="--w:50%">甲　9% ＋ 41% ＝ 50%</div><div class="s-lt grow" style="--w:50%">乙　9% ＋ 41% ＝ 50%</div></div></div>
+    <p class="g" style="text-align:right;font-size:15px;font-weight:700;margin-top:8px">父母的 82% 由兩人平分 → 兩人都 ≥ 10%、合計 100% &gt; 50% → CFC</p>
+  </div>
+  <div class="hr"></div>
+  <div class="rv d2" style="display:flex;align-items:flex-end">
+    <div style="flex:1"><div class="m" style="font-size:15px">公司每年獲利</div><div class="mid">50 萬</div></div>
+    <div style="flex:1"><div class="m" style="font-size:15px">× 甲的持股</div><div class="mid">50%</div></div>
+    <div style="flex:1"><div class="m" style="font-size:15px">＝ 甲要認列的所得</div><div class="mid">25 萬</div></div>
+    <div style="flex:1.2;border-left:1px solid var(--rule);padding-left:28px"><div class="m" style="font-size:15px">甲每年要繳的稅</div><div class="big" style="font-size:48px">9.25<small style="font-size:22px"> 萬</small></div><div class="n" style="font-size:15px;font-weight:700;margin-top:4px">公司沒有配息也要繳</div></div>
+  </div>
+  <div class="ft">簡化示意・實際稅額依個案而定，請洽美國 CPA 試算</div>
+  <aside class="notes">傳承發生後，父母的 82% 由甲乙平分，各變成 50%。兩人都是美國股東、合計 100%，公司成為 CFC。公司每年 50 萬被動收入，甲要認列 25 萬，以 37% 計約 9.25 萬，即使公司沒配息也要繳。搭配 §962 選擇可降到約 21%，但日後實際配息時還會再課一次。</aside>
+</section>
+
+<section class="slide" data-deck="risk" data-title="例三｜同樣拿到 4.5 萬股利，稅差將近一倍" data-id="stmafwo">
+  <div class="hd"><span>補充｜例三　配息</span><span class="pg">補充 5 / 8</span></div>
+  <h2 class="rv">同樣拿到 4.5 萬股利，稅差將近一倍</h2>
+  <p class="sub rv d1">公司配息 50 萬，甲（9%）拿到 4.5 萬。</p>
+  <div class="rv d2 bars" style="margin-top:40px">
+    <div class="br"><div class="lb">美國上市公司股利</div><div class="tr"><div class="b grow" style="--w:42%"></div><span class="v">0.9 萬（20%）</span></div></div>
+    <div class="br"><div class="lb">台灣公司股利</div><div class="tr"><div class="b navy grow" style="--w:44%">台灣扣繳 0.95</div><div class="b gold grow" style="--w:34%">美國補 0.72</div><span class="v g">1.67 萬（37%）</span></div></div>
+  </div>
+  <div class="concl rv d3">為什麼？美台目前還沒有租稅協定，台灣公司配的股利<span class="g">不能用美國 20% 的優惠稅率</span>；台灣扣繳的稅可以在美國扣抵，但兩地合計仍是 37%。</div>
+  <div class="ft">簡化示意・實際稅額依個案而定，請洽美國 CPA 試算</div>
+  <aside class="notes">美國上市公司的合格股利稅率 20%，約 0.9 萬；台灣公司股利用一般稅率 37%：台灣先扣繳 21% 約 0.95 萬，美國再補 0.72 萬，合計 1.67 萬。若某年配息超過前三年平均 125%，超過部分還會落入 PFIC 懲罰性計算。</aside>
+</section>
+
+<section class="slide" data-deck="risk" data-title="例四｜傳承時，成本可以重新墊高" data-id="sf7bf5o">
+  <div class="hd"><span>補充｜例四　好消息</span><span class="pg">補充 6 / 8</span></div>
+  <h2 class="rv">傳承時，成本可以重新墊高</h2>
+  <div class="rv d1" style="position:relative;margin:56px 40px 0;height:120px">
+    <div style="position:absolute;left:0;right:0;top:44px;height:2px;background:var(--navy)"></div>
+    <div style="position:absolute;left:0;top:0;transform:translateX(-50%);text-align:center;width:200px"><div class="m" style="font-size:15px">父母當初投入</div><div style="width:16px;height:16px;background:var(--gold);border-radius:50%;margin:10px auto"></div><div class="mid">100 萬</div></div>
+    <div style="position:absolute;left:50%;top:0;transform:translateX(-50%);text-align:center;width:200px"><div class="m" style="font-size:15px">傳承時市價</div><div style="width:16px;height:16px;background:var(--gold);border-radius:50%;margin:10px auto"></div><div class="mid">500 萬</div></div>
+    <div style="position:absolute;left:100%;top:0;transform:translateX(-50%);text-align:center;width:200px"><div class="m" style="font-size:15px">子女賣出</div><div style="width:16px;height:16px;background:var(--gold);border-radius:50%;margin:10px auto"></div><div class="mid">520 萬</div></div>
+  </div>
+  <div class="rv d2 bars" style="margin-top:40px">
+    <div class="k" style="color:var(--muted);font-weight:400;margin-bottom:16px">要課稅的獲利（萬美元）</div>
+    <div class="br"><div class="lb">父母是非美國人（本案）</div><div class="tr"><div class="b gold grow" style="--w:4%"></div><span class="v g">20</span></div></div>
+    <div class="br"><div class="lb m" style="color:var(--muted)">假如父母是美國人</div><div class="tr"><div class="b grow" style="--w:85%"></div><span class="v">420</span></div></div>
+  </div>
+  <div class="concl rv d3" style="bottom:52px">父母持有期間的 <span class="g">400 萬增值</span>，在美國不用課稅。</div>
+  <div class="ft">簡化示意・實際稅額依個案而定，請洽美國 CPA 試算</div>
+  <aside class="notes">父母持有期間始終是非美國人，PFIC 股票傳給美國子女時，可以依 §1014 墊高到傳承時市價 500 萬。子女 520 萬賣出，只就 20 萬課稅。若父母是美國人，PFIC 不能墊高，要就 420 萬課稅。</aside>
+</section>
+
+<section class="slide" data-deck="risk" data-title="提醒｜10% 是連家人一起算的" data-id="s4osh1b">
+  <div class="hd"><span>補充｜提醒</span><span class="pg">補充 7 / 8</span></div>
+  <h2 class="rv">10% 是連家人一起算的</h2>
+  <div class="rv d1" style="display:flex;align-items:flex-end;gap:28px;margin-top:44px">
+    <div><div style="font-size:104px;font-weight:700;line-height:1;color:var(--navy)">9%</div><div class="m" style="font-size:17px;margin-top:8px">甲名下</div></div>
+    <div style="font-size:64px;color:var(--muted);padding-bottom:36px">＋</div>
+    <div><div style="font-size:104px;font-weight:700;line-height:1;color:var(--navy)">2%</div><div class="m" style="font-size:17px;margin-top:8px">甲的美籍太太</div></div>
+    <div style="font-size:64px;color:var(--muted);padding-bottom:36px">＝</div>
+    <div><div style="font-size:104px;font-weight:700;line-height:1;color:var(--gold)">11%</div><div class="m" style="font-size:17px;margin-top:8px">視為甲持有</div></div>
+  </div>
+  <div class="hr" style="margin-top:36px"></div>
+  <div class="row rv d2">
+    <div class="col"><div class="k">會算進來</div><p style="margin-top:8px">子女的配偶、子女自己的小孩；透過信託或公司間接持有的股份，依比例計算</p></div>
+    <div class="col"><div class="k">不會算進來</div><p style="margin-top:8px">父母（非美國人）的持股；兄弟姊妹之間互相不算</p></div>
+  </div>
+  <div class="ft">簡化示意・實際稅額依個案而定，請洽美國 CPA 試算</div>
+  <aside class="notes">美國用推定持股判斷 10%。甲名下 9%，美籍太太 2%，甲就被視為持有 11%，成為美國股東。父母是非美國人，他們的持股不會算到子女身上；兄弟姊妹之間也不互相歸屬。股份放在信託裡，傳承後會依受益比例算給美國受益人。</aside>
+</section>
+
+<section class="slide dark" data-deck="risk" data-title="低於 10%，只躲得掉 CFC" data-id="scyik7m">
+  <div class="sec-k rv">補充｜總結</div>
+  <div class="sec-t rv d1">低於 10%，只躲得掉 CFC</div>
+  <div class="sec-d rv d2">躲不掉 PFIC（例一）；傳承發生後，公司照樣變成 CFC（例二）。<br>規劃時要把「現在」與「傳承後」兩個時點一起算清楚。</div>
+  <div class="rv d3" style="position:absolute;left:96px;top:580px"><span class="backlink" data-back="1">← 返回主簡報（投資公司）</span></div>
+  <p style="position:absolute;left:96px;right:96px;bottom:44px;font-size:13px;color:#AEB6C6">本頁為簡化示意，數字依假設計算，不構成法律或稅務意見。實際稅額依個案事實、當年利率與所得組成而定，請洽美國 CPA／稅務律師試算。</p>
+  <div class="pgd">補充 8 / 8</div>
+  <aside class="notes">總結兩句話。下一步：用推定持股模擬現在與傳承後的持股、確認台灣公司能否提供 QEF 資料、請美國 CPA 比較 PFIC＋QEF 與 CFC＋§962 兩種做法。按「返回主簡報」回到投資公司頁繼續。</aside>
+</section>
+
+</div>
+
+<div id="notes"><div class="t">講者備註</div><div id="notesBody"></div></div>
+<div id="ctl">
+  <button id="backBtn" title="返回主簡報（Esc）">← 返回主簡報</button>
+  <button id="prevBtn" title="上一頁（←）">‹</button>
+  <span class="cnt" id="cnt"></span>
+  <button id="nextBtn" title="下一頁（→）">›</button>
+  <button id="tocBtn" title="目錄（M）">目錄</button>
+  <button id="notesBtn" title="講者備註（N）">備註</button>
+  <button id="editBtn" title="編輯文字與順序（E）">編輯</button>
+  <button id="fsBtn" title="全螢幕（F）">全螢幕</button>
+</div>
+<div id="toc"><span class="close" id="tocClose">關閉 ✕</span><div id="tocBody"></div></div>
+
+<div id="ebar">
+  <button id="ePanel" title="顯示或隱藏左側頁面清單">頁面</button>
+  <span class="sep"></span>
+  <button id="eUndo" title="復原（Ctrl+Z）">復原</button>
+  <button id="eRedo" title="重做（Ctrl+Y）">重做</button>
+  <span class="sep"></span>
+  <button id="eSmall" title="字縮小">A−</button>
+  <button id="eLarge" title="字放大">A＋</button>
+  <button id="eBold" title="選取的字變粗體"><b>粗體</b></button>
+  <button id="eGold" title="選取的字變金色">金色</button>
+  <button id="eNavy" title="選取的字變深藍">深藍</button>
+  <span class="sep"></span>
+  <button id="eAdd" title="在游標所在的條列或表格列下方加一項">＋一項</button>
+  <button id="eDel" title="刪除游標所在的條列或表格列">－一項</button>
+  <span id="eMsg"></span>
+  <button id="eSave" title="儲存（Ctrl+S）">儲存檔案</button>
+  <button id="eDone">完成編輯</button>
+</div>
+<div id="epanel"></div>
+<div id="draft"><span>找到上次還沒儲存的修改。</span><button id="dUse">繼續上次的修改</button><button id="dDrop">捨棄</button></div>
+
+<script data-own>
+(function(){
+  const $=id=>document.getElementById(id),stage=$('stage'),root=document.documentElement;
+  const TITLE='h2,.sec-t,.cover-t';
+  let decks={main:[],risk:[]},deck='main',idx=0,retId=null,notesOn=false;
+  let editing=false,panelOn=true,dirty=false,cur=null,undo=[],redo=[],lastType=0,fileHandle=null,draftTimer=null;
+  if(location.search.indexOf('static')>-1)document.body.classList.add('static');
+
+  /* ---------- deck model ---------- */
+  function refresh(){
+    const all=[...stage.querySelectorAll('.slide')],seen={};
+    all.forEach(s=>{while(!s.dataset.id||seen[s.dataset.id])s.dataset.id='s'+Math.random().toString(36).slice(2,8);seen[s.dataset.id]=1});
+    decks={main:all.filter(s=>s.dataset.deck==='main'),risk:all.filter(s=>s.dataset.deck==='risk')};
+    decks.main.forEach((s,i)=>s.querySelectorAll('.pg,.pgd').forEach(p=>p.textContent=(i+1)+' / '+decks.main.length));
+    decks.risk.forEach((s,i)=>s.querySelectorAll('.pg,.pgd').forEach(p=>p.textContent='補充 '+(i+1)+' / '+decks.risk.length));
+    stage.querySelectorAll('.rc').forEach(r=>r.textContent=decks.risk.length);
+    buildToc();if(editing){markEditable();buildPanel()}
+  }
+  function anchor(){
+    let i=decks.main.findIndex(s=>s.querySelector('.drill[data-go]'));
+    if(i<0)i=decks.main.findIndex(s=>s.querySelector('[data-go]'));
+    return i<0?decks.main.length-1:i;
+  }
+  function fit(){
+    const nh=notesOn?$('notes').offsetHeight:0,top=editing?$('ebar').offsetHeight:0;
+    const left=editing&&panelOn&&innerWidth>=900?$('epanel').offsetWidth:0;
+    const W=innerWidth-left,H=innerHeight-nh-top,s=Math.min(W/1280,H/720);
+    $('epanel').style.top=top+'px';
+    stage.style.transform='scale('+s+')';
+    stage.style.left=(left+(W-1280*s)/2)+'px';stage.style.top=(top+(H-720*s)/2)+'px';
+  }
+  function show(d,i,push){
+    const list=decks[d];i=Math.max(0,Math.min(list.length-1,i));
+    stage.querySelectorAll('.slide.active').forEach(s=>s.classList.remove('active'));
+    const el=list[i];void el.offsetWidth;el.classList.add('active');
+    deck=d;idx=i;cur=null;
+    $('cnt').textContent=(d==='main'?'':'補充 ')+(i+1)+' / '+list.length;
+    $('backBtn').classList.toggle('on',d==='risk');
+    const n=el.querySelector('aside.notes');$('notesBody').textContent=n?n.textContent.trim():'';
+    if(push!==false){try{history.replaceState(null,'','#'+d+'-'+(i+1))}catch(e){}}
+    fit();if(editing){markRow();checkFit()}
+  }
+  function goTo(id){
+    if(deck==='main')retId=decks.main[idx].dataset.id;
+    for(const d of['main','risk']){const i=decks[d].findIndex(s=>s.dataset.id===id);if(i>-1){show(d,i);return}}
+    show('risk',0);
+  }
+  function back(){const i=decks.main.findIndex(s=>s.dataset.id===retId);show('main',i>-1?i:anchor())}
+  function next(){if(idx<decks[deck].length-1)show(deck,idx+1);else if(deck==='risk')back()}
+  function prev(){if(idx>0)show(deck,idx-1);else if(deck==='risk')back()}
+  window.go=(d,i)=>show(d,i);
+
+  document.addEventListener('click',e=>{
+    if(editing)return;
+    const g=e.target.closest('[data-go]');if(g){goTo(g.dataset.go);return}
+    if(e.target.closest('[data-back]'))back();
+  });
+  $('nextBtn').onclick=next;$('prevBtn').onclick=prev;$('backBtn').onclick=back;
+  function setNotes(on){notesOn=on;$('notes').classList.toggle('on',on);fit()}
+  $('notesBtn').onclick=()=>setNotes(!notesOn);
+
+  const canFs=!!(root.requestFullscreen||root.webkitRequestFullscreen)&&(document.fullscreenEnabled||document.webkitFullscreenEnabled);
+  if(!canFs)$('fsBtn').classList.add('nofs');
+  $('fsBtn').onclick=()=>{try{
+    const on=document.fullscreenElement||document.webkitFullscreenElement;
+    const r=on?(document.exitFullscreen||document.webkitExitFullscreen).call(document):(root.requestFullscreen||root.webkitRequestFullscreen).call(root);
+    if(r&&r.catch)r.catch(()=>{});
+  }catch(e){}};
+
+  /* ---------- table of contents ---------- */
+  const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function buildToc(){
+    const a=anchor();let h='<h3>主簡報</h3>';
+    decks.main.forEach((s,i)=>{
+      h+='<a data-toc="'+s.dataset.id+'"><span class="no">'+(i+1)+'</span>'+esc(s.dataset.title)+'</a>';
+      if(i===a)decks.risk.forEach((r,j)=>h+='<a class="sub" data-toc="'+r.dataset.id+'">補充 '+(j+1)+'　'+esc(r.dataset.title)+'</a>');
+    });
+    $('tocBody').innerHTML=h;
+  }
+  const toc=$('toc');
+  $('tocBody').addEventListener('click',e=>{const a=e.target.closest('[data-toc]');if(!a)return;toc.classList.remove('on');retId=null;
+    for(const d of['main','risk']){const i=decks[d].findIndex(s=>s.dataset.id===a.dataset.toc);if(i>-1)show(d,i)}});
+  $('tocBtn').onclick=()=>toc.classList.add('on');$('tocClose').onclick=()=>toc.classList.remove('on');
+
+  /* ---------- editing ---------- */
+  function markEditable(){
+    unmark(stage);
+    stage.querySelectorAll('.slide').forEach(s=>s.querySelectorAll('*').forEach(el=>{
+      if(el.closest('aside,.pg,.pgd,.rc,[contenteditable]'))return;
+      if(![...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))return;
+      const box=el.closest('p,li,td,th')||el;
+      box.setAttribute('contenteditable','true');box.setAttribute('spellcheck','false');
+      box.querySelectorAll('.rc').forEach(r=>r.setAttribute('contenteditable','false'));
+    }));
+  }
+  function unmark(n){n.querySelectorAll('[contenteditable]').forEach(e=>{e.removeAttribute('contenteditable');e.removeAttribute('spellcheck')})}
+  function snap(){const c=stage.cloneNode(true);unmark(c);c.querySelectorAll('.active').forEach(e=>e.classList.remove('active'));return{h:c.innerHTML,d:deck,i:idx}}
+  function remember(){undo.push(snap());if(undo.length>60)undo.shift();redo=[];changed()}
+  function changed(){dirty=true;syncBtns();msg('尚未儲存');clearTimeout(draftTimer);draftTimer=setTimeout(saveDraft,700)}
+  function restore(s){stage.innerHTML=s.h;refresh();show(s.d,s.i)}
+  function doUndo(){if(!undo.length)return;redo.push(snap());restore(undo.pop());lastType=0;changed()}
+  function doRedo(){if(!redo.length)return;undo.push(snap());restore(redo.pop());lastType=0;changed()}
+  function syncBtns(){$('eUndo').disabled=!undo.length;$('eRedo').disabled=!redo.length}
+  let warn=false;
+  function msg(t){$('eMsg').textContent=warn?'⚠ 這一頁的字超出版面，請刪字或縮小':t||'';$('eMsg').classList.toggle('w',warn);msg.t=t}
+  function checkFit(){
+    const s=decks[deck][idx],S=stage.getBoundingClientRect(),k=S.width/1280;
+    const stops=[...s.querySelectorAll('.ft,.concl')],lim=stops.length?Math.min(...stops.map(e=>e.getBoundingClientRect().top)):S.bottom;
+    warn=[...s.querySelectorAll('[contenteditable=true]')].some(e=>{const r=e.getBoundingClientRect(),low=e.closest('.ft,.concl');
+      return r.width&&(r.right>S.right+2*k||e.scrollWidth>e.clientWidth+4&&getComputedStyle(e).overflow==='hidden'||r.bottom>(low?S.bottom:lim)+2*k)});
+    const c=s.querySelector('.concl'),f=s.querySelector('.ft');
+    if(c&&f&&c.getBoundingClientRect().bottom>f.getBoundingClientRect().top+2*k)warn=true;
+    msg(msg.t);
+  }
+  function setEdit(on){
+    editing=on;document.body.classList.toggle('editing',on);
+    if(on){panelOn=innerWidth>=900;$('epanel').classList.toggle('on',panelOn);markEditable();buildPanel();$('notesBody').setAttribute('contenteditable','true');syncBtns();msg(dirty?'尚未儲存':'點任何文字就能改');checkFit()}
+    else{if(document.activeElement)document.activeElement.blur();unmark(stage);$('notesBody').removeAttribute('contenteditable');$('epanel').classList.remove('on');buildToc()}
+    show(deck,idx);
+  }
+  $('editBtn').onclick=()=>setEdit(true);$('eDone').onclick=()=>setEdit(false);
+  $('ePanel').onclick=()=>{panelOn=!panelOn;$('epanel').classList.toggle('on',panelOn);fit()};
+  $('eUndo').onclick=doUndo;$('eRedo').onclick=doRedo;
+
+  stage.addEventListener('focusin',e=>{if(editing)cur=e.target.closest('[contenteditable=true]')});
+  stage.addEventListener('beforeinput',()=>{if(!editing)return;const n=Date.now();if(n-lastType>900)remember();lastType=n});
+  stage.addEventListener('input',e=>{
+    const s=decks[deck][idx],t=e.target.closest(TITLE);
+    if(t){const k=s.querySelector('.sec-k');s.dataset.title=(k?k.textContent.trim()+'｜':'')+t.textContent.trim();
+      const r=$('epanel').querySelector('[data-row="'+s.dataset.id+'"] .nm');if(r)r.textContent=s.dataset.title}
+    changed();checkFit();
+  });
+  $('notesBody').addEventListener('beforeinput',()=>{const n=Date.now();if(n-lastType>900)remember();lastType=n});
+  $('notesBody').addEventListener('input',()=>{const s=decks[deck][idx];let n=s.querySelector('aside.notes');
+    if(!n){n=document.createElement('aside');n.className='notes';s.appendChild(n)}n.textContent=$('notesBody').innerText;changed()});
+  document.addEventListener('paste',e=>{if(!editing||!e.target.closest||!e.target.closest('[contenteditable=true]'))return;
+    e.preventDefault();document.execCommand('insertText',false,(e.clipboardData||window.clipboardData).getData('text/plain'))});
+
+  function caret(el){const r=document.createRange(),s=getSelection();el.focus();r.selectNodeContents(el);r.collapse(false);s.removeAllRanges();s.addRange(r)}
+  function addItem(){
+    const it=cur&&cur.closest('li,tr');if(!it){flash('請先點一下條列或表格裡的文字');return}
+    remember();const n=it.cloneNode(true);n.classList.remove('rv');
+    (n.matches('li')?[n]:[...n.children]).forEach(c=>{c.textContent=n.matches('li')?'新項目':'新內容'});
+    it.after(n);markEditable();const f=n.matches('li')?n:n.children[0];cur=f;f.focus();getSelection().selectAllChildren(f);checkFit();
+  }
+  function delItem(){
+    const it=cur&&cur.closest('li,tr');if(!it){flash('請先點一下條列或表格裡的文字');return}
+    remember();it.remove();cur=null;checkFit();
+  }
+  function flash(t){const o=msg.t;msg(t);setTimeout(()=>msg(o),2500)}
+  function size(d){if(!cur){flash('請先點一下要調整的文字');return}remember();cur.style.fontSize=Math.max(10,Math.round(parseFloat(getComputedStyle(cur).fontSize))+d)+'px';checkFit()}
+  function fmt(c,v){const s=getSelection();if(!cur||!s.rangeCount||s.isCollapsed){flash('請先選取要改的字');return}remember();lastType=Date.now();document.execCommand('styleWithCSS',false,c!=='bold');document.execCommand(c,false,v);changed()}
+  $('ebar').addEventListener('mousedown',e=>{if(e.target.closest('button'))e.preventDefault()});
+  $('eSmall').onclick=()=>size(-2);$('eLarge').onclick=()=>size(2);
+  $('eBold').onclick=()=>fmt('bold');$('eGold').onclick=()=>fmt('foreColor','#B8923A');$('eNavy').onclick=()=>fmt('foreColor','#14213D');
+  $('eAdd').onclick=addItem;$('eDel').onclick=delItem;
+
+  /* ---------- slide list: order, copy, delete ---------- */
+  function buildPanel(){
+    const p=$('epanel'),y=p.scrollTop;
+    const row=(s,i)=>'<div class="erow" data-row="'+s.dataset.id+'"><span class="grip" title="按住拖曳換順序">⠿</span><span class="no">'+(i+1)+'</span><span class="nm">'+esc(s.dataset.title)+'</span><span class="ops"><button data-op="up" title="往前移">↑</button><button data-op="down" title="往後移">↓</button><button data-op="copy" title="複製這一頁">複製</button><button data-op="del" title="刪除這一頁">刪除</button></span></div>';
+    p.innerHTML='<h4>主簡報</h4><div data-list="main">'+decks.main.map(row).join('')+'</div><h4>補充：投資公司的隱憂</h4><div data-list="risk">'+decks.risk.map(row).join('')+'</div>';
+    p.scrollTop=y;markRow();
+  }
+  function markRow(){
+    const id=decks[deck][idx].dataset.id;
+    $('epanel').querySelectorAll('.erow').forEach(r=>{const on=r.dataset.row===id;r.classList.toggle('on',on);if(on)r.scrollIntoView({block:'nearest'})});
+  }
+  const find=id=>{for(const d of['main','risk']){const i=decks[d].findIndex(s=>s.dataset.id===id);if(i>-1)return[d,i,decks[d][i]]}};
+  function after(id){refresh();const f=find(id);show(f[0],f[1]);buildPanel()}
+  $('epanel').addEventListener('click',e=>{
+    const r=e.target.closest('.erow');if(!r||e.target.closest('.grip'))return;
+    const [d,i,s]=find(r.dataset.row),b=e.target.closest('[data-op]'),L=decks[d];
+    if(!b){show(d,i);if(innerWidth<900){panelOn=false;$('epanel').classList.remove('on')}return}
+    const op=b.dataset.op;
+    if(op==='up'){if(!i)return;remember();L[i-1].before(s);after(s.dataset.id)}
+    if(op==='down'){if(i===L.length-1)return;remember();L[i+1].after(s);after(s.dataset.id)}
+    if(op==='copy'){remember();const c=s.cloneNode(true);c.classList.remove('active');delete c.dataset.id;s.after(c);refresh();after(c.dataset.id)}
+    if(op==='del'){if(L.length===1){flash('至少要保留一頁');return}remember();const keep=(L[i+1]||L[i-1]).dataset.id;s.remove();after(keep);flash('已刪除，可按「復原」救回')}
+  });
+  let drag=null;
+  $('epanel').addEventListener('pointerdown',e=>{const g=e.target.closest('.grip');if(!g)return;e.preventDefault();
+    drag={row:g.closest('.erow')};drag.list=drag.row.parentNode;drag.from=[...drag.list.children].indexOf(drag.row);drag.row.classList.add('drag');
+    try{$('epanel').setPointerCapture(e.pointerId)}catch(x){}});
+  $('epanel').addEventListener('pointermove',e=>{if(!drag)return;const p=$('epanel'),b=p.getBoundingClientRect();
+    if(e.clientY<b.top+50)p.scrollTop-=12;if(e.clientY>b.bottom-50)p.scrollTop+=12;
+    const o=[...drag.list.children].filter(r=>r!==drag.row).find(r=>{const q=r.getBoundingClientRect();return e.clientY<q.top+q.height/2});
+    if(o)drag.list.insertBefore(drag.row,o);else drag.list.appendChild(drag.row)});
+  function drop(){if(!drag)return;const {row,list,from}=drag;drag=null;row.classList.remove('drag');
+    const to=[...list.children].indexOf(row);if(to===from)return;
+    remember();const [d,,s]=find(row.dataset.row),rest=decks[d].filter(x=>x!==s);
+    if(to<rest.length)rest[to].before(s);else rest[rest.length-1].after(s);after(s.dataset.id)}
+  $('epanel').addEventListener('pointerup',drop);$('epanel').addEventListener('pointercancel',drop);
+
+  /* ---------- save ---------- */
+  function output(){
+    const c=root.cloneNode(true),q=s=>c.querySelector(s);
+    // keep only this deck's own code; drop anything a preview app or extension added
+    c.querySelectorAll('script:not([data-own]),style:not([data-own]),link,iframe').forEach(e=>e.remove());
+    [...q('body').children].forEach(e=>{if(!e.matches('#stage,#notes,#ctl,#toc,#ebar,#epanel,#draft,script'))e.remove()});
+    q('body').removeAttribute('id');[...c.attributes].forEach(a=>{if(!/^(lang|data-build)$/.test(a.name))c.removeAttribute(a.name)});
+    unmark(c);c.querySelectorAll('.active').forEach(e=>e.classList.remove('active'));
+    q('body').classList.remove('editing','static');q('#stage').removeAttribute('style');q('#epanel').removeAttribute('style');
+    ['#epanel','#tocBody','#notesBody','#eMsg','#cnt'].forEach(s=>q(s).textContent='');
+    ['#epanel','#toc','#notes','#draft','#backBtn'].forEach(s=>q(s).classList.remove('on'));
+    q('#fsBtn').classList.remove('nofs');q('#eMsg').classList.remove('w');
+    return '<!DOCTYPE html>\n'+c.outerHTML+'\n';
+  }
+  function fname(){let n='';try{n=decodeURIComponent(location.pathname.split('/').pop()||'')}catch(e){}return /\.html?$/i.test(n)?n:document.title+'.html'}
+  async function save(){
+    const oldKey=key();root.dataset.build='b'+Date.now().toString(36);const text=output();
+    const done=t=>{dirty=false;clearTimeout(draftTimer);try{localStorage.removeItem(oldKey);localStorage.removeItem(key())}catch(e){}msg(t)};
+    if(window.showSaveFilePicker){
+      try{
+        if(!fileHandle)fileHandle=await showSaveFilePicker({suggestedName:fname(),types:[{description:'HTML 簡報',accept:{'text/html':['.html']}}]});
+        const w=await fileHandle.createWritable();await w.write(text);await w.close();done('已儲存');return;
+      }catch(e){if(e.name==='AbortError'){msg('尚未儲存');return}fileHandle=null}
+    }
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/html'}));a.download=fname();
+    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),20000);done('已下載新檔');
+  }
+  $('eSave').onclick=save;
+  const key=()=>'deck-draft:'+(root.dataset.build||'0');
+  function saveDraft(){try{localStorage.setItem(key(),JSON.stringify(snap()))}catch(e){}}
+  addEventListener('beforeunload',e=>{if(dirty){saveDraft();e.preventDefault();e.returnValue=''}});
+  let old=null;try{old=JSON.parse(localStorage.getItem(key()))}catch(e){}
+  if(old&&old.h){$('draft').classList.add('on');
+    $('dUse').onclick=()=>{$('draft').classList.remove('on');undo.push(snap());restore(old);setEdit(true);changed()};
+    $('dDrop').onclick=()=>{$('draft').classList.remove('on');try{localStorage.removeItem(key())}catch(e){}}}
+
+  /* ---------- keyboard and touch ---------- */
+  document.addEventListener('keydown',e=>{
+    if(e.isComposing||e.keyCode===229)return;
+    const k=e.key,mod=e.ctrlKey||e.metaKey,box=e.target.closest&&e.target.closest('[contenteditable=true]');
+    if(editing&&mod){const l=k.toLowerCase();
+      if(l==='s'){e.preventDefault();save()}
+      else if(l==='z'){e.preventDefault();e.shiftKey?doRedo():doUndo()}
+      else if(l==='y'){e.preventDefault();doRedo()}
+      return}
+    if(mod||e.altKey)return;
+    if(box){
+      if(k==='Escape'){box.blur();return}
+      if(box.id==='notesBody')return;
+      if(k==='Enter'){e.preventDefault();
+        if(box.matches('li')&&!e.shiftKey){remember();const n=box.cloneNode(false);n.innerHTML='<br>';box.after(n);n.setAttribute('contenteditable','true');cur=n;caret(n);checkFit()}
+        else document.execCommand('insertLineBreak')}
+      if(k==='Backspace'&&box.matches('li')&&!box.textContent.trim()&&box.previousElementSibling){e.preventDefault();remember();const p=box.previousElementSibling;box.remove();cur=p;caret(p);checkFit()}
+      return}
+    if(toc.classList.contains('on')){if(k==='Escape'||k==='m'||k==='M')toc.classList.remove('on');return}
+    if(editing&&(k===' '||k==='Enter'))return;
+    switch(k){
+      case'ArrowRight':case'PageDown':case' ':case'Enter':e.preventDefault();next();break;
+      case'ArrowLeft':case'PageUp':e.preventDefault();prev();break;
+      case'Escape':if(deck==='risk')back();break;
+      case'Home':show(deck,0);break;case'End':show(deck,decks[deck].length-1);break;
+      case'n':case'N':setNotes(!notesOn);break;
+      case'e':case'E':if(!editing){e.preventDefault();setEdit(true)}break;
+      case'f':case'F':$('fsBtn').click();break;
+      case'm':case'M':toc.classList.add('on');break;
+    }
+  });
+  let tx=null,ty=null;
+  document.addEventListener('touchstart',e=>{tx=editing||toc.classList.contains('on')?null:e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+  document.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){dx<0?next():prev()}tx=null},{passive:true});
+  addEventListener('resize',fit);
+
+  refresh();
+  let m=null;try{m=(location.hash||'').match(/^#(main|risk)-(\d+)$/)}catch(e){}
+  if(m)show(m[1],+m[2]-1,false);else show('main',0,false);
+})();
+</script>
+</body>
+</html>
