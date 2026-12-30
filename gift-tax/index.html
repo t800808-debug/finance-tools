@@ -35,6 +35,7 @@ section>h2{font-size:26px;margin-bottom:6px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
 fieldset{border:1px solid var(--line);border-radius:10px;padding:14px;margin:0;background:var(--card)}
 fieldset .sub{margin:16px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-weight:700;color:var(--ink);font-size:14px}
+fieldset .hint{margin:4px 0 0;font-size:13px;color:var(--mut)}
 fieldset .sub:first-of-type{border-top:0;padding-top:0}
 legend{font-family:"Noto Serif TC",serif;font-weight:700;color:var(--gold);padding:0 6px}
 label{display:block;font-size:14px;color:var(--mut);margin-top:10px}
@@ -129,6 +130,7 @@ th{color:var(--gold);font-weight:700}
    <label>姓名<input data-k="fN"></label><label>身分證字號<input data-k="fI"></label>
    <label>戶籍地址<input data-k="fA"></label><label>電話<input data-k="fT"></label>
    <p class="sub">第 1 筆轉帳</p>
+   <p class="hint">只由一方贈與時，另一方的金額清空或填 0，就不會產生那一方的文件。</p>
    <label>轉出銀行／分行<input data-k="fB"></label><label>轉出帳號<input data-k="fC"></label>
    <label>金額（元）<input data-k="fM" inputmode="numeric" value="15000000"></label>
    <p class="sub">第 2 筆轉帳（選填：從另一家銀行轉出時才填）</p>
@@ -142,6 +144,7 @@ th{color:var(--gold);font-weight:700}
    <label>姓名<input data-k="mN"></label><label>身分證字號<input data-k="mI"></label>
    <label>戶籍地址<input data-k="mA"></label><label>電話<input data-k="mT"></label>
    <p class="sub">第 1 筆轉帳</p>
+   <p class="hint">只由一方贈與時，另一方的金額清空或填 0，就不會產生那一方的文件。</p>
    <label>轉出銀行／分行<input data-k="mB"></label><label>轉出帳號<input data-k="mC"></label>
    <label>金額（元）<input data-k="mM" inputmode="numeric" value="15000000"></label>
    <p class="sub">第 2 筆轉帳（選填：從另一家銀行轉出時才填）</p>
@@ -196,7 +199,7 @@ th{color:var(--gold);font-weight:700}
  <h2>贈與稅申報書填寫對照</h2>
  <p class="lead">父母各填一份。以下是現金贈與相關欄位，申報書上其他欄位留空即可。</p>
  <div class="card"><table class="stack">
-  <thead><tr><th>欄位</th><th>父</th><th>母</th></tr></thead>
+  <thead id="ffh"></thead>
   <tbody id="ff"></tbody>
  </table></div>
 </section>
@@ -241,7 +244,7 @@ const RD=()=>{const r=blank?null:roc(d.gd);return r?`中華民國 ${r.y} 年 ${r
 
 function people(p){const tr=[{b:d[p+'B'],c:d[p+'C'],m:num(d[p+'M']),dt:d.gd}];
  if(d[p+'B2']||d[p+'C2']||num(d[p+'M2']))tr.push({b:d[p+'B2'],c:d[p+'C2'],m:num(d[p+'M2']),dt:d[p+'D2']||d.gd});
- return{n:d[p+'N'],k:p,tr,amt:tr.reduce((a,t)=>a+t.m,0),prior:num(d[p+'P']),rel:p==='f'?'父':'母'}}
+ const amt=tr.reduce((a,t)=>a+t.m,0);return{n:d[p+'N'],k:p,tr,amt,on:amt>0,prior:num(d[p+'P']),rel:p==='f'?'父':'母'}}
 const firstDate=()=>[d.gd,d.fD2,d.mD2].filter(Boolean).sort()[0]||'';
 const rocTxt=iso=>{const r=roc(iso);return r?`中華民國 ${r.y} 年 ${r.m} 月 ${r.d} 日`:'中華民國　　年　　月　　日'};
 const FV=v=>v&&!blank?`<span class="f">${esc(v)}</span>`:`<span class="f empty">＿＿＿＿＿</span>`;
@@ -250,9 +253,9 @@ const SK='giftKit115';
 function render(){
  document.querySelectorAll('[data-k]').forEach(i=>d[i.dataset.k]=i.value.trim());
  try{localStorage.setItem(SK,JSON.stringify(d))}catch(e){}
- const P=[people('f'),people('m')];
+ const P=[people('f'),people('m')],A=P.filter(p=>p.on);
  // tax
- let tot=0;const cards=P.map(p=>{const r=tax(p.amt+p.prior);tot+=r.t;return `<div><small>${p.rel}　贈與總額 ${wan(p.amt+p.prior)}・淨額 ${wan(r.net)}</small><strong>${wan(r.t)}</strong></div>`});
+ let tot=0;const cards=A.map(p=>{const r=tax(p.amt+p.prior);tot+=r.t;return `<div><small>${p.rel}　贈與總額 ${wan(p.amt+p.prior)}・淨額 ${wan(r.net)}</small><strong>${wan(r.t)}</strong></div>`});
  cards.push(`<div><small>父母合計應納贈與稅</small><strong>${wan(tot)}</strong></div>`);
  cards.push(`<div><small>申報期限（最晚）</small><strong style="font-size:20px">${deadline(firstDate())||'請填贈與日'}</strong></div>`);
  $('#res').innerHTML=cards.join('');
@@ -276,9 +279,10 @@ function render(){
  ['贈與價額（合計）',p=>fmt(p.amt)+' 元'],['本年度前次贈與',p=>p.prior?fmt(p.prior)+' 元':'無'],
  ['免稅額',()=>'2,440,000 元'],['課稅贈與淨額',p=>fmt(tax(p.amt+p.prior).net)+' 元'],['應納稅額（試算）',p=>fmt(tax(p.amt+p.prior).t)+' 元'],
  ['代理人欄',()=>`${d.aN||'受任人'}，電話 ${d.aT||'—'}`],['繳款書領取方式',()=>'勾選郵寄或臨櫃自取（建議郵寄給代理人）']];
- $('#ff').innerHTML=rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1](P[0]))}</td><td>${esc(r[1](P[1]))}</td></tr>`).join('');
+ $('#ffh').innerHTML=`<tr><th>欄位</th>${A.map(p=>`<th>${p.rel}</th>`).join('')}</tr>`;
+ $('#ff').innerHTML=rows.map(r=>`<tr><td>${esc(r[0])}</td>${A.map(p=>`<td>${esc(r[1](p))}</td>`).join('')}</tr>`).join('');
  // papers
- $('#papers').innerHTML=P.map(p=>wdoc(p)+cdoc(p)).join('');
+ $('#papers').innerHTML=A.map(p=>wdoc(p)+cdoc(p)).join('')||'<p class="note">請至少填一位贈與人的金額。</p>';
  window.__P=P;
  P.forEach(p=>{const e=document.querySelector(`[data-sum=${p.k}]`);if(e)e.textContent=p.tr.length>1?`合計贈與金額：${fmt(p.amt)} 元（${p.tr.length} 筆）`:''});
  warn();
@@ -331,13 +335,13 @@ function listDoc(){
  const ff=$('#ff').closest('table').cloneNode(true);
  return `<div class="paper list"><h3 style="letter-spacing:.2em">代辦文件清單</h3>${cl.outerHTML}<h3 style="letter-spacing:.2em;margin-top:24px">申報書填寫對照</h3>${ff.outerHTML}<p style="margin-top:12px">送件機關：${esc(d.ofc||'')}　申報期限：${esc(deadline(firstDate()))}</p></div>`}
 const NEED=[['fN','父姓名'],['fI','父身分證字號'],['fA','父地址'],['fB','父轉出銀行'],['fC','父轉出帳號'],['mN','母姓名'],['mI','母身分證字號'],['mA','母地址'],['mB','母轉出銀行'],['mC','母轉出帳號'],['sN','子姓名'],['sI','子身分證字號'],['sA','子地址'],['sB','子入帳銀行'],['sC','子入帳帳號'],['aN','受任人姓名'],['aI','受任人身分證字號'],['aA','受任人地址'],['aT','受任人電話']];
-function missing(){const m=NEED.filter(([k])=>!d[k]).map(x=>x[1]);[['f','父'],['m','母']].forEach(([k,w])=>{if(d[k+'B2']||d[k+'C2']||d[k+'M2']){if(!d[k+'B2'])m.push(w+'第2筆轉出銀行');if(!d[k+'C2'])m.push(w+'第2筆轉出帳號');if(!num(d[k+'M2']))m.push(w+'第2筆金額')}});$('#pMsg').textContent=m.length?`還沒填（印出來這些欄位會是空白）：${m.join('、')}`:'資料都已填齊，印出來只有簽名或蓋章框是留白。';$('#pMsg').style.color=m.length?'#b23a3a':''}
+function missing(){const off=(window.__P||[]).filter(p=>!p.on).map(p=>p.k);const m=NEED.filter(([k])=>!d[k]&&!off.includes(k[0])).map(x=>x[1]);[['f','父'],['m','母']].filter(([k])=>!off.includes(k)).forEach(([k,w])=>{if(d[k+'B2']||d[k+'C2']||d[k+'M2']){if(!d[k+'B2'])m.push(w+'第2筆轉出銀行');if(!d[k+'C2'])m.push(w+'第2筆轉出帳號');if(!num(d[k+'M2']))m.push(w+'第2筆金額')}});$('#pMsg').textContent=m.length?`還沒填（印出來這些欄位會是空白）：${m.join('、')}`:'資料都已填齊，印出來只有簽名或蓋章框是留白。';$('#pMsg').style.color=m.length?'#b23a3a':''}
 function buildPrint(){
  const P=window.__P,n=Math.min(4,Math.max(1,Number($('#pN').value)||1));
  blank=false;
  const sel={Fw:$('#pFw').checked,Fc:$('#pFc').checked,Mw:$('#pMw').checked,Mc:$('#pMc').checked};
  let h='';
- [['F',P[0]],['M',P[1]]].forEach(([x,p])=>{if(sel[x+'w'])h+=wdoc(p);if(sel[x+'c'])for(let i=1;i<=n;i++)h+=cdoc(p,i,n)});
+ [['F',P[0]],['M',P[1]]].forEach(([x,p])=>{if(!p.on)return;if(sel[x+'w'])h+=wdoc(p);if(sel[x+'c'])for(let i=1;i<=n;i++)h+=cdoc(p,i,n)});
  blank=false;
  if($('#pL').checked)h+=listDoc();
  if(!h){$('#printArea').innerHTML='';$('#pMsg').textContent='請至少勾選一份文件。';return false}
