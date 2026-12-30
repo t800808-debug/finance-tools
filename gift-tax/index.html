@@ -348,7 +348,9 @@ function buildPrint(){
  $('#printArea').innerHTML=h;
  return true
 }
-function doPrint(){render();if(!buildPrint())return;try{window.print()}catch(e){}}
+function doPrint(){render();if(!buildPrint())return;let inFrame=false;try{inFrame=window.self!==window.top}catch(e){inFrame=true}
+ if(inFrame){$('#pMsg').style.color='#b23a3a';$('#pMsg').textContent='目前是在預覽視窗裡，這裡不能列印。請先下載這個檔案，再用 Chrome 或 Edge 打開，然後按這個按鈕（或按 Ctrl+P）列印。'}
+ try{window.print()}catch(e){}}
 addEventListener('beforeprint',render);
 try{const sv=JSON.parse(localStorage.getItem(SK)||'{}');document.querySelectorAll('[data-k]').forEach(i=>{if(sv[i.dataset.k]!=null&&sv[i.dataset.k]!=='')i.value=sv[i.dataset.k]})}catch(e){}
 const gdI=document.querySelector('[data-k="gd"]');if(!gdI.value)gdI.value=todayISO();
