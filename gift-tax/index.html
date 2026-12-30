@@ -34,6 +34,8 @@ section>h2{font-size:26px;margin-bottom:6px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
 fieldset{border:1px solid var(--line);border-radius:10px;padding:14px;margin:0;background:var(--card)}
+fieldset .sub{margin:16px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-weight:700;color:var(--ink);font-size:14px}
+fieldset .sub:first-of-type{border-top:0;padding-top:0}
 legend{font-family:"Noto Serif TC",serif;font-weight:700;color:var(--gold);padding:0 6px}
 label{display:block;font-size:14px;color:var(--mut);margin-top:10px}
 input,select{width:100%;font:16px "Noto Sans TC",sans-serif;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:light-dark(#fbfcfe,#0d1b37);color:var(--ink)}
@@ -126,15 +128,27 @@ th{color:var(--gold);font-weight:700}
   <fieldset><legend>贈與人｜父</legend>
    <label>姓名<input data-k="fN"></label><label>身分證字號<input data-k="fI"></label>
    <label>戶籍地址<input data-k="fA"></label><label>電話<input data-k="fT"></label>
+   <p class="sub">第 1 筆轉帳</p>
    <label>轉出銀行／分行<input data-k="fB"></label><label>轉出帳號<input data-k="fC"></label>
-   <label>贈與金額（元）<input data-k="fM" inputmode="numeric" value="15000000"></label>
+   <label>金額（元）<input data-k="fM" inputmode="numeric" value="15000000"></label>
+   <p class="sub">第 2 筆轉帳（選填：從另一家銀行轉出時才填）</p>
+   <label>轉出銀行／分行<input data-k="fB2"></label><label>轉出帳號<input data-k="fC2"></label>
+   <label>金額（元）<input data-k="fM2" inputmode="numeric"></label>
+   <label>轉帳日（留空＝與贈與日相同）<input data-k="fD2" type="date"></label>
+   <p class="sub" data-sum="f"></p>
    <label>今年已有的其他贈與（元）<input data-k="fP" inputmode="numeric" value="0"></label>
   </fieldset>
   <fieldset><legend>贈與人｜母</legend>
    <label>姓名<input data-k="mN"></label><label>身分證字號<input data-k="mI"></label>
    <label>戶籍地址<input data-k="mA"></label><label>電話<input data-k="mT"></label>
+   <p class="sub">第 1 筆轉帳</p>
    <label>轉出銀行／分行<input data-k="mB"></label><label>轉出帳號<input data-k="mC"></label>
-   <label>贈與金額（元）<input data-k="mM" inputmode="numeric" value="15000000"></label>
+   <label>金額（元）<input data-k="mM" inputmode="numeric" value="15000000"></label>
+   <p class="sub">第 2 筆轉帳（選填：從另一家銀行轉出時才填）</p>
+   <label>轉出銀行／分行<input data-k="mB2"></label><label>轉出帳號<input data-k="mC2"></label>
+   <label>金額（元）<input data-k="mM2" inputmode="numeric"></label>
+   <label>轉帳日（留空＝與贈與日相同）<input data-k="mD2" type="date"></label>
+   <p class="sub" data-sum="m"></p>
    <label>今年已有的其他贈與（元）<input data-k="mP" inputmode="numeric" value="0"></label>
   </fieldset>
   <fieldset><legend>受贈人｜子</legend>
@@ -225,7 +239,12 @@ let blank=false;
 const F=k=>{const v=blank?'':d[k];return v?`<span class="f">${esc(v)}</span>`:`<span class="f empty">＿＿＿＿＿</span>`};
 const RD=()=>{const r=blank?null:roc(d.gd);return r?`中華民國 ${r.y} 年 ${r.m} 月 ${r.d} 日`:'中華民國　　年　　月　　日'};
 
-function people(p){return{n:d[p+'N'],k:p,amt:num(d[p+'M']),prior:num(d[p+'P']),rel:p==='f'?'父':'母'}}
+function people(p){const tr=[{b:d[p+'B'],c:d[p+'C'],m:num(d[p+'M']),dt:d.gd}];
+ if(d[p+'B2']||d[p+'C2']||num(d[p+'M2']))tr.push({b:d[p+'B2'],c:d[p+'C2'],m:num(d[p+'M2']),dt:d[p+'D2']||d.gd});
+ return{n:d[p+'N'],k:p,tr,amt:tr.reduce((a,t)=>a+t.m,0),prior:num(d[p+'P']),rel:p==='f'?'父':'母'}}
+const firstDate=()=>[d.gd,d.fD2,d.mD2].filter(Boolean).sort()[0]||'';
+const rocTxt=iso=>{const r=roc(iso);return r?`中華民國 ${r.y} 年 ${r.m} 月 ${r.d} 日`:'中華民國　　年　　月　　日'};
+const FV=v=>v&&!blank?`<span class="f">${esc(v)}</span>`:`<span class="f empty">＿＿＿＿＿</span>`;
 
 const SK='giftKit115';
 function render(){
@@ -235,7 +254,7 @@ function render(){
  // tax
  let tot=0;const cards=P.map(p=>{const r=tax(p.amt+p.prior);tot+=r.t;return `<div><small>${p.rel}　贈與總額 ${wan(p.amt+p.prior)}・淨額 ${wan(r.net)}</small><strong>${wan(r.t)}</strong></div>`});
  cards.push(`<div><small>父母合計應納贈與稅</small><strong>${wan(tot)}</strong></div>`);
- cards.push(`<div><small>申報期限（最晚）</small><strong style="font-size:20px">${deadline(d.gd)||'請填贈與日'}</strong></div>`);
+ cards.push(`<div><small>申報期限（最晚）</small><strong style="font-size:20px">${deadline(firstDate())||'請填贈與日'}</strong></div>`);
  $('#res').innerHTML=cards.join('');
  // checklist
  const L=[['贈與稅申報書','父母各1份','財政部稅務入口網下載，或用電子申報軟體列印；由贈與人簽章'],
@@ -244,7 +263,7 @@ function render(){
  ['贈與人身分證影本（正反面）','父、母各1份','行動不便者可由受任人到府影印'],
  ['受贈人身分證影本（正反面）','2份','父母的案件各附1份'],
  ['戶口名簿影本或戶籍謄本','各1份','證明親子關係；戶籍謄本可以委任代領'],
- ['資金證明：贈與人轉出紀錄','父、母各1份','存摺內頁影本、匯款單或交易明細'],
+ ['資金證明：贈與人轉出紀錄','每一筆轉帳各1份','存摺內頁影本、匯款單或交易明細；從兩家銀行轉出就要附兩家的紀錄'],
  ['資金證明：受贈人入帳紀錄','2份','兒子帳戶的存摺內頁或交易明細影本'],
  ['受任人身分證正本、印章','—','臨櫃查驗後退還'],
  ['今年其他贈與的資料（如果有）','—','合併申報，以免漏報']];
@@ -253,14 +272,15 @@ function render(){
  const rows=[['贈與人姓名／身分證字號',p=>`${p.n||'—'}／${d[p.k+'I']||'—'}`],['贈與人戶籍地址',p=>d[p.k+'A']||'—'],
  ['受贈人姓名／身分證字號',()=>`${d.sN||'—'}／${d.sI||'—'}`],['受贈人與贈與人的關係',p=>'子'],
  ['贈與日期',()=>{const r=roc(d.gd);return r?`${r.y}年${r.m}月${r.d}日`:'—'}],
- ['財產種類',()=>'存款（現金）'],['財產內容',p=>`${d[p.k+'B']||'轉出銀行'} ${d[p.k+'C']||''} 匯入 ${d.sB||'受贈人銀行'} ${d.sC||''}`],
- ['贈與價額',p=>fmt(p.amt)+' 元'],['本年度前次贈與',p=>p.prior?fmt(p.prior)+' 元':'無'],
+ ['財產種類',()=>'存款（現金）'],['財產內容（每筆轉帳各列一行）',p=>p.tr.map((t,i)=>`第${i+1}筆：${t.b||'轉出銀行'} ${t.c||''} 匯入 ${d.sB||'受贈人銀行'} ${d.sC||''}，${fmt(t.m)} 元`).join('；')],
+ ['贈與價額（合計）',p=>fmt(p.amt)+' 元'],['本年度前次贈與',p=>p.prior?fmt(p.prior)+' 元':'無'],
  ['免稅額',()=>'2,440,000 元'],['課稅贈與淨額',p=>fmt(tax(p.amt+p.prior).net)+' 元'],['應納稅額（試算）',p=>fmt(tax(p.amt+p.prior).t)+' 元'],
  ['代理人欄',()=>`${d.aN||'受任人'}，電話 ${d.aT||'—'}`],['繳款書領取方式',()=>'勾選郵寄或臨櫃自取（建議郵寄給代理人）']];
  $('#ff').innerHTML=rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1](P[0]))}</td><td>${esc(r[1](P[1]))}</td></tr>`).join('');
  // papers
  $('#papers').innerHTML=P.map(p=>wdoc(p)+cdoc(p)).join('');
  window.__P=P;
+ P.forEach(p=>{const e=document.querySelector(`[data-sum=${p.k}]`);if(e)e.textContent=p.tr.length>1?`合計贈與金額：${fmt(p.amt)} 元（${p.tr.length} 筆）`:''});
  warn();
  missing();
  buildPrint();
@@ -286,7 +306,7 @@ function cdoc(p,i=1,n=1){const {k,A}=amtOf(p);return ` <div class="paper">
   <p>甲方為乙方之${p.rel}。雙方同意訂立現金贈與契約，條款如下：</p>
   <ol>
    <li>甲方願將其所有之現金 ${A} 無償贈與乙方，乙方同意受領。</li>
-   <li>甲方應於 ${RD()}，自其名下 ${F(k+'B')} 帳號 ${F(k+'C')}，將前條款項匯入乙方名下 ${F('sB')} 帳號 ${F('sC')}。</li>
+   <li>${p.tr.length>1?`甲方應依下列方式，將前條款項匯入乙方名下 ${F('sB')} 帳號 ${F('sC')}：${p.tr.map((t,i)=>`<br>（${'一二三'[i]}）${rocTxt(t.dt)}，自甲方名下 ${FV(t.b)} 帳號 ${FV(t.c)} 匯出新臺幣 ${FV(t.m?fmt(t.m):'')} 元。`).join('')}`:`甲方應於 ${RD()}，自其名下 ${F(k+'B')} 帳號 ${F(k+'C')}，將前條款項匯入乙方名下 ${F('sB')} 帳號 ${F('sC')}。`}</li>
    <li>本贈與不附任何負擔。款項入帳後即歸乙方所有，由乙方自行管理、使用及處分。</li>
    <li>本贈與應納之贈與稅，由甲方依遺產及贈與稅法規定申報及繳納。</li>
    <li>本契約自甲方將前開款項匯入乙方帳戶時起生效。</li>
@@ -301,7 +321,7 @@ function cdoc(p,i=1,n=1){const {k,A}=amtOf(p);return ` <div class="paper">
  </div>
 `}
 function todayISO(){const t=new Date();return new Date(t.getTime()-t.getTimezoneOffset()*6e4).toISOString().slice(0,10)}
-function warn(){const g=d.gd,w=$('#warn');
+function warn(){const g=firstDate(),w=$('#warn');
  if(!g){w.textContent='請先填寫贈與日（轉帳日）。';return}
  const y=Number(g.slice(0,4));
  w.textContent=y<=2026?`轉帳要在115年12月31日（含）前完成，才能使用115年度的免稅額。依目前的贈與日，最晚要在${deadline(g)}前申報。`
@@ -309,9 +329,9 @@ function warn(){const g=d.gd,w=$('#warn');
 function listDoc(){
  const cl=$('#cl').closest('table').cloneNode(true);cl.querySelectorAll('input').forEach(i=>i.replaceWith('☐'));
  const ff=$('#ff').closest('table').cloneNode(true);
- return `<div class="paper list"><h3 style="letter-spacing:.2em">代辦文件清單</h3>${cl.outerHTML}<h3 style="letter-spacing:.2em;margin-top:24px">申報書填寫對照</h3>${ff.outerHTML}<p style="margin-top:12px">送件機關：${esc(d.ofc||'')}　申報期限：${esc(deadline(d.gd))}</p></div>`}
+ return `<div class="paper list"><h3 style="letter-spacing:.2em">代辦文件清單</h3>${cl.outerHTML}<h3 style="letter-spacing:.2em;margin-top:24px">申報書填寫對照</h3>${ff.outerHTML}<p style="margin-top:12px">送件機關：${esc(d.ofc||'')}　申報期限：${esc(deadline(firstDate()))}</p></div>`}
 const NEED=[['fN','父姓名'],['fI','父身分證字號'],['fA','父地址'],['fB','父轉出銀行'],['fC','父轉出帳號'],['mN','母姓名'],['mI','母身分證字號'],['mA','母地址'],['mB','母轉出銀行'],['mC','母轉出帳號'],['sN','子姓名'],['sI','子身分證字號'],['sA','子地址'],['sB','子入帳銀行'],['sC','子入帳帳號'],['aN','受任人姓名'],['aI','受任人身分證字號'],['aA','受任人地址'],['aT','受任人電話']];
-function missing(){const m=NEED.filter(([k])=>!d[k]).map(x=>x[1]);$('#pMsg').textContent=m.length?`還沒填（印出來這些欄位會是空白）：${m.join('、')}`:'資料都已填齊，印出來只有簽名或蓋章框是留白。';$('#pMsg').style.color=m.length?'#b23a3a':''}
+function missing(){const m=NEED.filter(([k])=>!d[k]).map(x=>x[1]);[['f','父'],['m','母']].forEach(([k,w])=>{if(d[k+'B2']||d[k+'C2']||d[k+'M2']){if(!d[k+'B2'])m.push(w+'第2筆轉出銀行');if(!d[k+'C2'])m.push(w+'第2筆轉出帳號');if(!num(d[k+'M2']))m.push(w+'第2筆金額')}});$('#pMsg').textContent=m.length?`還沒填（印出來這些欄位會是空白）：${m.join('、')}`:'資料都已填齊，印出來只有簽名或蓋章框是留白。';$('#pMsg').style.color=m.length?'#b23a3a':''}
 function buildPrint(){
  const P=window.__P,n=Math.min(4,Math.max(1,Number($('#pN').value)||1));
  blank=false;
