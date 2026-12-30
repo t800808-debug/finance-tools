@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>現金贈與申報代辦包</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: 正式、沉穩，私人銀行交付給高資產客戶的文件夾
+IDEA: 一只深藍燙金的文件夾，內頁是可直接列印簽章的白紙文件
+PICTURE: 頂部的流程時間軸＋即時稅額，下方是一張張「紙」
+COLOUR and TYPE: 深藍 #0f2142、金 #b8933f、白紙；Noto Serif TC 標題、Noto Sans TC 內文
+LAYOUT: 先填一次基本資料 → 自動帶入所有文件 → 逐頁列印
+*/
+:root{color-scheme:light dark;--navy:#0f2142;--navy2:#1b335e;--gold:#b8933f;--gold2:#d9bd7a;
+--bg:light-dark(#eef0f4,#0a1426);--ink:light-dark(#18202e,#e8ebf1);--card:light-dark(#fff,#13254a);--line:light-dark(#d5dae3,#2a3f68);--mut:light-dark(#5b6678,#a9b3c6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif TC",serif;line-height:1.2;text-wrap:balance;margin:0}
+a{color:var(--gold)}
+.hero{background:var(--navy);color:#fff;padding:clamp(28px,4vw,56px) max(5vw,16px);border-bottom:3px solid var(--gold)}
+.hero h1{font-size:clamp(28px,4.5vw,44px);font-weight:900}
+.hero p{color:#cfd7e6;max-width:62ch;margin:.6em 0 0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,14px)}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:12px max(4vw,14px);background:var(--navy2);position:sticky;top:0;z-index:5}
+nav.scroll a{flex:none;color:#fff;text-decoration:none;font-size:14px;padding:8px 14px;border:1px solid #3a5288;border-radius:999px}
+nav.scroll a:hover{border-color:var(--gold)}
+section{padding:32px 0;border-bottom:1px solid var(--line)}
+section>h2{font-size:26px;margin-bottom:6px}
+.lead{color:var(--mut);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+fieldset{border:1px solid var(--line);border-radius:10px;padding:14px;margin:0;background:var(--card)}
+legend{font-family:"Noto Serif TC",serif;font-weight:700;color:var(--gold);padding:0 6px}
+label{display:block;font-size:14px;color:var(--mut);margin-top:10px}
+input,select{width:100%;font:16px "Noto Sans TC",sans-serif;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:light-dark(#fbfcfe,#0d1b37);color:var(--ink)}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+button{font:500 15px "Noto Sans TC",sans-serif;min-height:44px;padding:10px 18px;border-radius:8px;border:1px solid var(--gold);background:var(--navy);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+.tl{list-style:none;margin:0;padding:0;counter-reset:s}
+.tl li{position:relative;padding:0 0 18px 52px}
+.tl li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--navy);color:var(--gold2);border:2px solid var(--gold);display:grid;place-items:center;font-weight:700}
+.tl li::after{content:"";position:absolute;left:17px;top:38px;bottom:2px;width:2px;background:var(--line)}
+.tl li:last-child::after{display:none}
+.tl b{display:block}.tl span{color:var(--mut);font-size:15px}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--gold);color:var(--navy);font-weight:700;margin-left:6px;vertical-align:2px}
+.result{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin-top:14px}
+.result div{background:var(--navy);color:#fff;border-radius:10px;padding:14px;border-left:4px solid var(--gold)}
+.result small{display:block;color:#cfd7e6;font-size:13px}
+.result strong{font-size:clamp(22px,3vw,30px);font-family:"Noto Serif TC",serif;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+th{color:var(--gold);font-weight:700}
+.chk td:first-child{width:34px}
+.chk input{width:20px;height:20px;min-height:0;accent-color:var(--gold)}
+.links li{margin:8px 0}
+.note{font-size:14px;color:var(--mut);border-left:3px solid var(--gold);padding:4px 0 4px 12px;margin:14px 0}
+/* paper */
+.paper{background:#fff;color:#111;max-width:794px;margin:20px auto;padding:56px 64px;border-radius:4px;box-shadow:0 6px 24px rgba(0,0,0,.18);font:16px/2 "Noto Serif TC",serif;border-top:6px solid var(--navy)}
+.paper h3{text-align:center;font-size:28px;letter-spacing:.4em;margin-bottom:28px;color:#111}
+.paper p{margin:0 0 10px;text-align:justify}
+.paper ol{padding-left:1.6em;margin:0 0 12px}
+.f{border-bottom:1px solid #111;padding:0 4px;min-width:6em;display:inline-block;text-align:center;font-weight:700}
+.f.empty{color:transparent;min-width:8em}
+.sig{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px;margin-top:28px;font-size:15px;line-height:2.1}
+.sig div{border-top:1px solid #999;padding-top:8px;padding-bottom:28px}
+.paper .date{text-align:center;letter-spacing:.3em;margin-top:30px}
+.to{margin-top:16px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+@media(max-width:600px){.paper{padding:28px 20px;font-size:15px}.paper h3{font-size:22px}.sig{grid-template-columns:1fr}table{font-size:13px}}
+.pp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:6px 16px;margin:10px 0 14px}
+.pp label{display:flex;align-items:center;gap:10px;margin:0;color:var(--ink);font-size:15px;min-height:40px}
+.pp input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--gold)}
+.pp input[type=number]{width:80px}
+.warn{background:var(--gold);color:var(--navy);padding:10px max(5vw,16px);font-weight:700;font-size:15px}
+.paper .copy{text-align:right;font-size:12px;color:#777;margin-top:18px}
+#printArea{display:none}
+@page{size:A4;margin:14mm 16mm}
+@media print{
+ body{background:#fff;font-size:12pt}
+ body>*:not(#printArea){display:none!important}
+ #printArea{display:block}
+ .paper{box-shadow:none;margin:0;max-width:none;border:0;border-radius:0;padding:4mm 2mm;font-size:12.5pt;line-height:2;break-after:page;page-break-after:always}
+ .paper:last-child{break-after:auto;page-break-after:auto}
+ .sig,.date{break-inside:avoid}
+ .paper.list{font:10.5pt/1.6 "Noto Sans TC",sans-serif}
+ .paper.list table{font-size:10pt}.paper.list th,.paper.list td{border-bottom:1px solid #bbb;padding:5px 6px;color:#111}
+ .paper.list th{color:#111}
+}
+@media(prefers-reduced-motion:no-preference){.paper{transition:box-shadow .2s}.paper:hover{box-shadow:0 10px 30px rgba(0,0,0,.25)}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <h1>現金贈與申報代辦包</h1>
+ <p>適用：父母於115年度以現金贈與子女，由受任人全程代辦申報。客戶只需簽署本包內的文件並完成轉帳，不必親自前往國稅局。</p>
+</header>
+<div class="warn" id="warn"></div>
+<nav class="scroll">
+ <a href="#flow">流程</a><a href="#data">基本資料</a><a href="#tax">稅額試算</a><a href="#check">文件清單</a><a href="#links">官方連結</a><a href="#form">申報書填寫</a><a href="#docs">列印文件</a>
+</nav>
+<main class="wrap">
+
+<section id="flow">
+ <h2>代辦流程</h2>
+ <p class="lead">客戶需要親自做的只有兩件事：<b>簽名蓋章</b>和<b>授權轉帳</b>。其餘都由受任人處理。</p>
+ <ol class="tl">
+  <li><b>確認父母今年有沒有其他贈與<span class="tag">先做</span></b><span>同一年度的所有贈與要合併計算免稅額。如果父母今年已經贈與過其他人或其他財產，要一起申報。</span></li>
+  <li><b>到府簽署文件</b><span>攜帶列印好的委任書和贈與契約書（父母各一份，正本各兩份），請父母和兒子分別簽名蓋章，同時影印父母和兒子三人的身分證正反面。</span></li>
+  <li><b>完成轉帳<span class="tag">贈與日</span></b><span>從父親和母親<b>各自名下帳戶</b>分別匯到兒子本人的帳戶。轉帳那天就是贈與日，要和契約上的日期一致。如果父母無法臨櫃，請先確認網銀約定轉帳的額度，或洽詢銀行有沒有到府服務。</span></li>
+  <li><b>取得資金證明</b><span>準備父母帳戶的轉出紀錄（存摺內頁或交易明細）以及兒子帳戶的入帳紀錄。</span></li>
+  <li><b>30日內送件申報</b><span>從贈與日的次日起算30日內送件，父母各送一份申報書。可以送到戶籍所在地國稅局；如果符合「贈與稅跨局臨櫃申辦作業要點」，也能就近到任何一個國稅局分局、稽徵所或服務處送件。</span></li>
+  <li><b>代領核定通知書和繳款書，並繳稅</b><span>可以臨櫃繳納或在網路繳稅服務網站繳納。稅額達30萬元以上的，可在繳納期限內申請分期繳納，但要加計利息。</span></li>
+  <li><b>申請贈與稅繳清證明書</b><span>正本交給兒子保存，作為資金來源證明。</span></li>
+ </ol>
+</section>
+
+<section id="data">
+ <h2>基本資料（只填一次）</h2>
+ <p class="lead">在這裡輸入的資料會自動帶入下方所有文件，只存在這個畫面裡，不會儲存或上傳。關閉頁面後就會清空，所以請在列印後再關閉。</p>
+ <div class="grid">
+  <fieldset><legend>贈與人｜父</legend>
+   <label>姓名<input data-k="fN"></label><label>身分證字號<input data-k="fI"></label>
+   <label>戶籍地址<input data-k="fA"></label><label>電話<input data-k="fT"></label>
+   <label>轉出銀行／分行<input data-k="fB"></label><label>轉出帳號<input data-k="fC"></label>
+   <label>贈與金額（元）<input data-k="fM" inputmode="numeric" value="15000000"></label>
+   <label>今年已有的其他贈與（元）<input data-k="fP" inputmode="numeric" value="0"></label>
+  </fieldset>
+  <fieldset><legend>贈與人｜母</legend>
+   <label>姓名<input data-k="mN"></label><label>身分證字號<input data-k="mI"></label>
+   <label>戶籍地址<input data-k="mA"></label><label>電話<input data-k="mT"></label>
+   <label>轉出銀行／分行<input data-k="mB"></label><label>轉出帳號<input data-k="mC"></label>
+   <label>贈與金額（元）<input data-k="mM" inputmode="numeric" value="15000000"></label>
+   <label>今年已有的其他贈與（元）<input data-k="mP" inputmode="numeric" value="0"></label>
+  </fieldset>
+  <fieldset><legend>受贈人｜子</legend>
+   <label>姓名<input data-k="sN"></label><label>身分證字號<input data-k="sI"></label>
+   <label>戶籍地址<input data-k="sA"></label><label>電話<input data-k="sT"></label>
+   <label>入帳銀行／分行<input data-k="sB"></label><label>入帳帳號<input data-k="sC"></label>
+  </fieldset>
+  <fieldset><legend>受任人（代辦人）與送件機關</legend>
+   <label>受任人姓名<input data-k="aN"></label><label>身分證字號<input data-k="aI"></label>
+   <label>地址<input data-k="aA"></label><label>電話<input data-k="aT"></label>
+   <label>送件國稅局（分局／稽徵所）<input data-k="ofc" value="財政部臺北國稅局"></label>
+   <label>贈與日（轉帳日）<input data-k="gd" type="date"></label>
+  </fieldset>
+ </div>
+</section>
+
+<section id="tax">
+ <h2>稅額試算</h2>
+ <p class="lead">按115年度規定試算：免稅額每人244萬元；贈與淨額2,811萬元以下適用10%，2,811萬至5,621萬元適用15%，超過5,621萬元適用20%。</p>
+ <div class="result" id="res"></div>
+ <p class="note">申報期限依贈與日自動計算（贈與日次日起算30日）。實際應納稅額以國稅局核定為準。</p>
+</section>
+
+<section id="check">
+ <h2>文件清單</h2>
+ <p class="lead">父母各準備一套。勾選狀態只保留在目前畫面。</p>
+ <div class="card"><table class="chk">
+  <thead><tr><th></th><th>文件</th><th>份數</th><th>來源／備註</th></tr></thead>
+  <tbody id="cl"></tbody>
+ </table></div>
+</section>
+
+<section id="links">
+ <h2>官方表單與連結</h2>
+ <div class="card"><ul class="links">
+  <li><a href="https://www.etax.nat.gov.tw/etwmain/">財政部稅務入口網</a>：贈與稅申報書（空白表單與填寫範例）。路徑：書表及範例 → 國稅 → 遺產及贈與稅 → 贈與稅申報書。</li>
+  <li><a href="https://tax.nat.gov.tw/">財政部電子申報繳稅服務網</a>：可下載「遺產及贈與稅電子申報軟體」，填完後列印，或用憑證線上申報。</li>
+  <li><a href="https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-saving-manual/national/estate-and-gift-tax/Zk0M2Ba">贈與稅簡介</a>：說明申報期限、跨局臨櫃送件和稅率表。</li>
+  <li><a href="https://paytax.nat.gov.tw">網路繳稅服務網</a>：收到繳款書後可以在線上繳稅。</li>
+ </ul>
+ <p class="note">國稅局免付費服務專線：0800-000-321。送件前建議先打電話確認收件分局，以及委任書有沒有指定格式。</p></div>
+</section>
+
+<section id="form">
+ <h2>贈與稅申報書填寫對照</h2>
+ <p class="lead">父母各填一份。以下是現金贈與相關欄位，申報書上其他欄位留空即可。</p>
+ <div class="card"><table class="stack">
+  <thead><tr><th>欄位</th><th>父</th><th>母</th></tr></thead>
+  <tbody id="ff"></tbody>
+ </table></div>
+</section>
+
+<section id="docs" class="docs">
+ <h2 class="noprint">列印文件</h2>
+ <p class="lead noprint">文件已帶入上方資料，沒填的欄位會留空白底線，可以手寫補上。勾選要印的文件後按「列印」，每份文件各印在一張 A4 上。</p>
+ <div class="card noprint">
+  <div class="pp">
+   <label><input type="checkbox" id="pFw" checked>父｜委任書</label>
+   <label><input type="checkbox" id="pFc" checked>父｜贈與契約書</label>
+   <label><input type="checkbox" id="pMw" checked>母｜委任書</label>
+   <label><input type="checkbox" id="pMc" checked>母｜贈與契約書</label>
+   <label><input type="checkbox" id="pL">代辦文件清單＋申報書填寫對照</label>
+   <label><input type="checkbox" id="pB">空白版（不帶入資料，給客戶手寫）</label>
+   <label>契約書正本份數 <input type="number" id="pN" min="1" max="4" value="2" inputmode="numeric"></label>
+  </div>
+  <div class="bar"><button id="doPrint">列印勾選的文件</button><button class="ghost" id="doBlank">一鍵列印空白全套</button></div>
+  <p class="note" id="pMsg">預設會印出：父母的委任書各1份，加上契約書正本各2份，共6頁。</p>
+ </div>
+ <div id="papers"></div>
+</section>
+</main>
+<div id="printArea"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const d={};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>Math.max(0,Number(String(v||'').replace(/[^\d.]/g,''))||0);
+const fmt=n=>Math.round(n).toLocaleString('zh-TW');
+const wan=n=>(n/1e4).toLocaleString('zh-TW',{maximumFractionDigits:2})+' 萬';
+function upper(n){n=Math.round(n);if(!n)return '零';const D='零壹貳參肆伍陸柒捌玖',U=['','拾','佰','仟'],B=['','萬','億','兆'];let s='',i=0,zero=false;
+ while(n>0){const sec=n%10000;if(sec){let t='',z=false,x=sec;for(let j=0;j<4;j++){const k=x%10;if(k){t=D[k]+U[j]+(z?'零':'')+t;z=false}else if(t)z=true;x=Math.floor(x/10)}
+  s=t+B[i]+(zero?'零':'')+s;zero=sec<1000}else if(s)zero=true;n=Math.floor(n/10000);i++}return s.replace(/^零+/,'')}
+function tax(total){const net=Math.max(0,total-2440000);let t;if(net<=28110000)t=net*.1;else if(net<=56210000)t=net*.15-1405500;else t=net*.2-4216000;return{net,t}}
+function roc(iso){if(!iso)return null;const [y,m,dd]=iso.split('-').map(Number);return{y:y-1911,m,d:dd}}
+function deadline(iso){if(!iso)return '';const t=new Date(iso+'T00:00:00Z');t.setUTCDate(t.getUTCDate()+30);const r=roc(t.toISOString().slice(0,10));return `民國${r.y}年${r.m}月${r.d}日`}
+let blank=false;
+const F=k=>{const v=blank?'':d[k];return v?`<span class="f">${esc(v)}</span>`:`<span class="f empty">＿＿＿＿＿</span>`};
+const RD=()=>{const r=blank?null:roc(d.gd);return r?`中華民國 ${r.y} 年 ${r.m} 月 ${r.d} 日`:'中華民國　　年　　月　　日'};
+
+function people(p){return{n:d[p+'N'],k:p,amt:num(d[p+'M']),prior:num(d[p+'P']),rel:p==='f'?'父':'母'}}
+
+function render(){
+ document.querySelectorAll('[data-k]').forEach(i=>d[i.dataset.k]=i.value.trim());
+ const P=[people('f'),people('m')];
+ // tax
+ let tot=0;const cards=P.map(p=>{const r=tax(p.amt+p.prior);tot+=r.t;return `<div><small>${p.rel}　贈與總額 ${wan(p.amt+p.prior)}・淨額 ${wan(r.net)}</small><strong>${wan(r.t)}</strong></div>`});
+ cards.push(`<div><small>父母合計應納贈與稅</small><strong>${wan(tot)}</strong></div>`);
+ cards.push(`<div><small>申報期限（最晚）</small><strong style="font-size:20px">${deadline(d.gd)||'請填贈與日'}</strong></div>`);
+ $('#res').innerHTML=cards.join('');
+ // checklist
+ const L=[['贈與稅申報書','父母各1份','財政部稅務入口網下載，或用電子申報軟體列印；由贈與人簽章'],
+ ['委任書','父母各1份','本頁產出；委任人與受任人雙方簽章'],
+ ['現金贈與契約書','父母各1份（正本2份）','本頁產出；送件時附影本'],
+ ['贈與人身分證影本（正反面）','父、母各1份','行動不便者可由受任人到府影印'],
+ ['受贈人身分證影本（正反面）','2份','父母的案件各附1份'],
+ ['戶口名簿影本或戶籍謄本','各1份','證明親子關係；戶籍謄本可以委任代領'],
+ ['資金證明：贈與人轉出紀錄','父、母各1份','存摺內頁影本、匯款單或交易明細'],
+ ['資金證明：受贈人入帳紀錄','2份','兒子帳戶的存摺內頁或交易明細影本'],
+ ['受任人身分證正本、印章','—','臨櫃查驗後退還'],
+ ['今年其他贈與的資料（如果有）','—','合併申報，以免漏報']];
+ $('#cl').innerHTML=L.map((r,i)=>`<tr><td><input type="checkbox" id="c${i}" aria-label="${esc(r[0])}"></td><td><label for="c${i}" style="margin:0;color:inherit;font-size:inherit"><b>${esc(r[0])}</b></label></td><td style="white-space:nowrap">${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');
+ // form fields
+ const rows=[['贈與人姓名／身分證字號',p=>`${p.n||'—'}／${d[p.k+'I']||'—'}`],['贈與人戶籍地址',p=>d[p.k+'A']||'—'],
+ ['受贈人姓名／身分證字號',()=>`${d.sN||'—'}／${d.sI||'—'}`],['受贈人與贈與人的關係',p=>'子'],
+ ['贈與日期',()=>{const r=roc(d.gd);return r?`${r.y}年${r.m}月${r.d}日`:'—'}],
+ ['財產種類',()=>'存款（現金）'],['財產內容',p=>`${d[p.k+'B']||'轉出銀行'} ${d[p.k+'C']||''} 匯入 ${d.sB||'受贈人銀行'} ${d.sC||''}`],
+ ['贈與價額',p=>fmt(p.amt)+' 元'],['本年度前次贈與',p=>p.prior?fmt(p.prior)+' 元':'無'],
+ ['免稅額',()=>'2,440,000 元'],['課稅贈與淨額',p=>fmt(tax(p.amt+p.prior).net)+' 元'],['應納稅額（試算）',p=>fmt(tax(p.amt+p.prior).t)+' 元'],
+ ['代理人欄',()=>`${d.aN||'受任人'}，電話 ${d.aT||'—'}`],['繳款書領取方式',()=>'勾選郵寄或臨櫃自取（建議郵寄給代理人）']];
+ $('#ff').innerHTML=rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1](P[0]))}</td><td>${esc(r[1](P[1]))}</td></tr>`).join('');
+ // papers
+ $('#papers').innerHTML=P.map(p=>wdoc(p)+cdoc(p)).join('');
+ window.__P=P;
+ warn();
+}
+function amtOf(p){const k=p.k,amt=p.amt;const A=amt&&!blank?`新臺幣<span class="f">${upper(amt)}元整</span>（NT$<span class="f">${fmt(amt)}</span>）`:'新臺幣<span class="f empty">＿＿＿＿＿</span>元整';
+ return {k,A}}
+function wdoc(p){const {k,A}=amtOf(p);return ` <div class="paper">
+  <h3>委任書</h3>
+  <p>委任人（贈與人）${F(k+'N')}，茲委任受任人 ${F('aN')}，代為辦理委任人於 ${RD()} 以現金 ${A} 贈與 ${F('sN')} 之贈與稅申報及相關事宜，委任範圍如下：</p>
+  <ol><li>填寫、簽署送件贈與稅申報書及檢附相關證明文件。</li><li>辦理補正、說明及接受稽徵機關之查詢。</li><li>代為領取核定通知書、繳款書，並代為繳納稅款。</li><li>申請並領取贈與稅繳清證明書或其他相關證明文件。</li></ol>
+  <p>受任人代為辦理上述事項所提供之資料，均經委任人確認屬實；如有不實，委任人願負法律責任。</p>
+  <p class="to">此致　${F('ofc')}</p>
+  <div class="sig">
+   <div>委任人：${F(k+'N')}（簽名或蓋章）<br>身分證字號：${F(k+'I')}<br>地址：${F(k+'A')}<br>電話：${F(k+'T')}</div>
+   <div>受任人：${F('aN')}（簽名或蓋章）<br>身分證字號：${F('aI')}<br>地址：${F('aA')}<br>電話：${F('aT')}</div>
+  </div>
+  <p class="date">${RD()}</p>
+ </div>
+`}
+function cdoc(p,i=1,n=1){const {k,A}=amtOf(p);return ` <div class="paper">
+  <h3>贈與契約書</h3>
+  <p>立契約書人　贈與人 ${F(k+'N')}（以下簡稱甲方）<br>　　　　　　受贈人 ${F('sN')}（以下簡稱乙方）</p>
+  <p>甲方為乙方之${p.rel}。雙方同意訂立現金贈與契約，條款如下：</p>
+  <ol>
+   <li>甲方願將其所有之現金 ${A} 無償贈與乙方，乙方同意受領。</li>
+   <li>甲方應於 ${RD()}，自其名下 ${F(k+'B')} 帳號 ${F(k+'C')}，將前條款項匯入乙方名下 ${F('sB')} 帳號 ${F('sC')}。</li>
+   <li>本贈與不附任何負擔。款項入帳後即歸乙方所有，由乙方自行管理、使用及處分。</li>
+   <li>本贈與應納之贈與稅，由甲方依遺產及贈與稅法規定申報及繳納。</li>
+   <li>本契約自甲方將前開款項匯入乙方帳戶時起生效。</li>
+   <li>本契約正本一式二份，甲乙雙方各執一份為憑，影本供申報使用。</li>
+  </ol>
+  <div class="sig">
+   <div>甲方（贈與人）：${F(k+'N')}（簽名或蓋章）<br>身分證字號：${F(k+'I')}<br>地址：${F(k+'A')}</div>
+   <div>乙方（受贈人）：${F('sN')}（簽名或蓋章）<br>身分證字號：${F('sI')}<br>地址：${F('sA')}</div>
+  </div>
+  <p class="date">${RD()}</p>
+  ${n>1?`<p class="copy">正本 第 ${i} 份／共 ${n} 份</p>`:''}
+ </div>
+`}
+function todayISO(){const t=new Date();return new Date(t.getTime()-t.getTimezoneOffset()*6e4).toISOString().slice(0,10)}
+function warn(){const g=d.gd,w=$('#warn');
+ if(!g){w.textContent='請先填寫贈與日（轉帳日）。';return}
+ const y=Number(g.slice(0,4));
+ w.textContent=y<=2026?`轉帳要在115年12月31日（含）前完成，才能使用115年度的免稅額。依目前的贈與日，最晚要在${deadline(g)}前申報。`
+ :`贈與日在${y-1911}年，要適用該年度的免稅額和級距，請以財政部公告為準；本頁試算仍以115年度的標準計算。申報期限為${deadline(g)}。`}
+function listDoc(){
+ const cl=$('#cl').closest('table').cloneNode(true);cl.querySelectorAll('input').forEach(i=>i.replaceWith('☐'));
+ const ff=$('#ff').closest('table').cloneNode(true);
+ return `<div class="paper list"><h3 style="letter-spacing:.2em">代辦文件清單</h3>${cl.outerHTML}<h3 style="letter-spacing:.2em;margin-top:24px">申報書填寫對照</h3>${ff.outerHTML}<p style="margin-top:12px">送件機關：${esc(d.ofc||'')}　申報期限：${esc(deadline(d.gd))}</p></div>`}
+function doPrint(forceBlank){
+ const P=window.__P,n=Math.min(4,Math.max(1,Number($('#pN').value)||1));
+ blank=forceBlank||$('#pB').checked;
+ const sel=forceBlank?{Fw:1,Fc:1,Mw:1,Mc:1}:{Fw:$('#pFw').checked,Fc:$('#pFc').checked,Mw:$('#pMw').checked,Mc:$('#pMc').checked};
+ let h='';
+ [['F',P[0]],['M',P[1]]].forEach(([x,p])=>{if(sel[x+'w'])h+=wdoc(p);if(sel[x+'c'])for(let i=1;i<=n;i++)h+=cdoc(p,i,n)});
+ blank=false;
+ if(!forceBlank&&$('#pL').checked)h+=listDoc();
+ if(!h){$('#pMsg').textContent='請至少勾選一份文件。';return}
+ $('#printArea').innerHTML=h;
+ const pages=(h.match(/class="paper/g)||[]).length;
+ $('#pMsg').textContent=`共 ${pages} 頁，已送到列印。如果沒有跳出列印視窗，請在 Safari 或 Chrome 打開這個頁面再試一次（在 App 內預覽的頁面可能不支援列印）。`;
+ try{window.print()}catch(e){}
+}
+const gdI=document.querySelector('[data-k="gd"]');if(!gdI.value)gdI.value=todayISO();
+$('#doPrint').addEventListener('click',()=>doPrint(false));
+$('#doBlank').addEventListener('click',()=>doPrint(true));
+['pFw','pFc','pMw','pMc','pN','pL'].forEach(id=>$('#'+id).addEventListener('input',()=>{const n=Number($('#pN').value)||1;let c=0;if($('#pFw').checked)c++;if($('#pMw').checked)c++;if($('#pFc').checked)c+=n;if($('#pMc').checked)c+=n;if($('#pL').checked)c++;$('#pMsg').textContent=`目前勾選共 ${c} 頁。`}));
+document.querySelectorAll('[data-k]').forEach(i=>i.addEventListener('input',render));
+render();
+}
+</script>
+</body>
+</html>
